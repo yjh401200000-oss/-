@@ -197,14 +197,11 @@
   .partHead h2{margin:10px 0 6px;font-size:21px;letter-spacing:-.02em;line-height:1.35;color:var(--navy)}
   .partHead p{margin:0;font-size:13px;color:#4A5A6E;line-height:1.65}
 
-  .plans{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .plan{position:relative;border:1.5px solid var(--line);border-radius:16px;padding:14px 12px;background:#fff}
-  .plan.hot{border-color:#9FDCC4;background:linear-gradient(180deg,#F3FBF7,#fff)}
-  .plan .badgeSmall{position:absolute;top:-9px;right:10px;background:var(--emerald);color:#fff;font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px}
-  .plan .name{display:block;font-size:12px;font-weight:800;color:var(--muted)}
-  .plan .price{font-size:19px;font-weight:800;color:var(--navy);margin:2px 0 8px;letter-spacing:-.02em}
-  .plan ul{margin:0;padding-left:15px;font-size:11.5px;color:#4A5A6E;line-height:1.65}
-  .plan li{margin-bottom:3px}
+  .keyList{margin:0;padding:0;list-style:none}
+  .keyList li{position:relative;padding-left:21px;margin-bottom:10px;font-size:13px;color:#2A3A4D;line-height:1.72}
+  .keyList li:last-child{margin-bottom:0}
+  .keyList li::before{content:"✓";position:absolute;left:1px;top:0;font-size:12px;font-weight:800;color:var(--emerald)}
+  .keyList b{color:var(--navy);font-weight:800}
 
   .promise{display:grid;gap:8px;margin-top:12px}
   .promise > div{border-radius:12px;padding:11px 12px;font-size:12px;line-height:1.7}
@@ -263,19 +260,12 @@
   .ctaEyebrow{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:#92400E;background:var(--amber-soft);padding:3px 8px;border-radius:999px;margin:0 0 8px}
   .cta h3{margin:0 0 6px;font-size:15px;color:var(--navy)}
   .cta p{margin:0;font-size:12.5px;color:#4A5A6E;line-height:1.7}
-  .ctaPrices{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-  .ctaPrices span{font-size:12px;font-weight:800;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:9px;padding:6px 10px}
   .ctaBtn{position:relative;display:block;margin-top:12px;padding:13px 44px 13px 14px;border-radius:14px;background:var(--navy);color:#fff;text-decoration:none}
   .ctaBtn strong{display:block;font-size:14px;font-weight:800;line-height:1.4}
   .ctaBtn .s{display:block;margin-top:2px;font-size:11px;font-weight:600;color:#C6D5E4;line-height:1.5}
   .ctaBtn .arrow{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:17px;color:#7FE3BF}
   .ctaFoot{margin-top:9px !important;font-size:11px !important;color:var(--muted) !important;line-height:1.6}
 
-  .miniTable{width:100%;border-collapse:collapse;margin-top:4px}
-  .miniTable th,.miniTable td{padding:9px 6px;border-top:1px solid var(--line);font-size:12px;text-align:left;vertical-align:top;line-height:1.55}
-  .miniTable thead th{border-top:0;color:var(--muted);font-size:11px;font-weight:800}
-  .miniTable tbody th{width:36%;font-weight:800;color:var(--navy);white-space:nowrap}
-  .miniTable td{color:#4A5A6E}
 
   .article thead th{white-space:normal}
   .article .sub-list li{list-style:circle}
@@ -299,7 +289,7 @@
     <h1>12월 카드 결제<br><span>황금비율 계산기</span></h1>
     <p class="lede">1~11월 사용액과 12월에 쓸 돈을 넣으면, 신용카드와 체크카드 중 어느 쪽이 얼마나 유리한지 바로 계산해 드립니다.</p>
     <p class="privacy">🔒 입력하신 금액은 서버로 전송·저장되지 않고 브라우저 안에서만 계산됩니다.</p>
-    <span class="chip">조세특례제한법 제126조의2 기준</span>
+    <span class="chip">조세특례제한법 제126조의2 기준 · 무료 공개</span>
   </header>
 
   <!-- 1. 기본 정보 -->
@@ -521,40 +511,27 @@
     <span class="arrow">↓</span>
   </a>
 
-  <!-- Part 2. 유료 가이드 소개 -->
+  <!-- Part 2. 플레이북 핵심 요약 & 목차 안내 (무료 공개) -->
   <section id="playbook">
     <div class="partHead">
-      <span class="partEyebrow">PART 2 · 유료 가이드</span>
-      <h2>〈12월 결제 플레이북〉</h2>
-      <p>카드 소득공제부터 내년 지출 루틴까지. 12월 한 달이 아니라 1년 내내 "이미 쓸 돈을 어떻게 낼지" 판단하는 기준을 담았습니다.</p>
+      <span class="partEyebrow">PART 2 · 무료 공개</span>
+      <h2>〈12월 결제 플레이북〉 핵심 요약 &amp; 목차 안내</h2>
+      <p>12월 한 달이 아니라 1년 내내 "이미 쓸 돈을 어떻게 낼지" 판단하는 기준을 정리했습니다. 핵심 요약과 전체 목차, Chapter 2 본문까지 이 페이지에서 무료로 볼 수 있습니다.</p>
     </div>
 
     <div class="card">
-      <div class="plans">
-        <div class="plan">
-          <span class="name">PDF 가이드</span>
-          <div class="price">9,900원</div>
-          <ul>
-            <li>본문 8챕터</li>
-            <li>시나리오 6종</li>
-            <li>부록 A~D</li>
-          </ul>
-        </div>
-        <div class="plan hot">
-          <span class="badgeSmall">노션 포함</span>
-          <span class="name">PDF + 노션 템플릿</span>
-          <div class="price">19,000원</div>
-          <ul>
-            <li>PDF 가이드 전체</li>
-            <li>공제 자동 계산 노션 템플릿</li>
-            <li>2027년 귀속 개정사항 무료 업데이트</li>
-          </ul>
-        </div>
-      </div>
+      <h3 class="step" style="margin-bottom:10px">한눈에 보는 핵심 요약</h3>
+      <ul class="keyList">
+        <li><b>문턱은 총급여의 25%.</b> 최저사용금액을 넘게 쓴 금액에만 공제가 붙고, 문턱은 공제율이 낮은 신용카드 사용분부터 차감됩니다.</li>
+        <li><b>문턱 아래에서는 신용카드 혜택이 이득.</b> 어차피 공제가 없는 구간이니 적립·할인을 챙기고, 문턱을 넘은 뒤에 체크·현금영수증으로 바꾸는 편이 유리합니다.</li>
+        <li><b>기본한도를 채우면 일반 결제분 공제는 멈춥니다.</b> 남은 여지는 전통시장·대중교통·문화체육 추가한도뿐입니다.</li>
+        <li><b>공제액은 세금이 아니라 과세표준 감소분입니다.</b> 실제로 아끼는 돈은 공제액 × 내 세율(6.6~49.5%)입니다.</li>
+        <li><b>공제를 받으려고 지출을 늘리지 마세요.</b> 원래 쓸 돈을 어떤 수단으로 낼지만 고르면 됩니다.</li>
+      </ul>
 
       <div class="promise">
-        <div class="yes"><b>이건 약속합니다</b>"얼마나 더 쓰라"가 아니라, 이미 쓸 돈을 어떻게 낼지 1년 내내 판단할 수 있게 해 드려요.</div>
-        <div class="no"><b>이건 약속하지 않습니다</b>환급액 보장, 개인별 세무 판단. 이 두 가지는 판매 페이지와 PDF 첫 장에 모두 적어 둡니다.</div>
+        <div class="yes"><b>이 페이지에서 안내하는 것</b>계산 근거와 기준을 모두 공개합니다. 계산기·핵심 요약·목차·Chapter 2 본문은 무료로 볼 수 있습니다.</div>
+        <div class="no"><b>안내하지 않는 것</b>환급액 보장과 개인별 세무 판단. 최종 공제액은 회사 연말정산 결과로 확인하세요.</div>
       </div>
     </div>
 
@@ -671,7 +648,7 @@
           <summary><span class="ch gray">부록</span>부록 A~D<span class="chev">▾</span></summary>
           <div class="sub">
             <ul>
-              <li>A. 노션 템플릿 사용 설명서 <span style="color:#93A2B3">(19,000원 구성)</span></li>
+              <li>A. 노션 템플릿 사용 설명서</li>
               <li>B. 용어집 (총급여, 과세표준, 결정세액, 최저사용금액 등)</li>
               <li>C. 법령·국세청 안내 바로가기 모음</li>
               <li>D. 연도별 변경사항 기록란 (업데이트 시 추가)</li>
@@ -681,33 +658,16 @@
       </div>
     </div>
 
-    <div class="card">
-      <h3 class="step" style="margin-bottom:10px">노션 템플릿 구성 <span class="tag">19,000원 구성</span></h3>
-      <table class="miniTable">
-        <tbody>
-          <tr><th>🏠 대시보드</th><td>현재 공제액, 문턱 통과 여부, 기본한도 사용률을 자동 표시</td></tr>
-          <tr><th>💳 결제수단 DB</th><td>카드별 유형(신용/체크), 혜택률, 연회비</td></tr>
-          <tr><th>🧾 월별 지출 DB</th><td>결제수단, 공제 대상 여부, 특수 사용분 태그</td></tr>
-          <tr><th>🧮 12월 결정 카드</th><td>예정 지출을 입력하면 '신용 vs 체크' 공제 차이와 혜택 차이 비교</td></tr>
-          <tr><th>📅 분기 점검 체크리스트</th><td>3·6·9·12월 알림용 반복 체크</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="card cta" id="buy">
-      <span class="ctaEyebrow">출시 준비 중 · 리틀리 링크 오픈</span>
-      <h3>〈12월 결제 플레이북〉 리틀리 페이지를 열어 두었습니다</h3>
-      <p>리틀리 페이지는 이미 열려 있고, 판매가 시작되면 구매 링크와 구성·샘플이 이 페이지에 함께 올라갑니다. 지금은 무료 계산기와 Chapter 2 샘플을 먼저 보세요. 오픈 소식은 스레드 게시물 댓글로 가장 먼저 안내드립니다.</p>
-      <div class="ctaPrices">
-        <span>PDF 9,900원</span>
-        <span>PDF + 노션 19,000원</span>
-      </div>
+    <div class="card cta" id="more">
+      <span class="ctaEyebrow">무료 자료 모음</span>
+      <h3>더 많은 직장인 절세·생활 툴 모아보기</h3>
+      <p>이 계산기 말고도 직장인이 챙기면 좋은 무료 계산기와 실전 자료를 리틀리 페이지에 모아 두었습니다. 필요한 것만 골라 바로 써 보세요.</p>
       <a class="ctaBtn" href="https://litt.ly/jigjang_in_jh" target="_blank" rel="noopener noreferrer">
         <strong>리틀리 페이지 바로가기</strong>
-        <span class="s">litt.ly/jigjang_in_jh · 아직 등록된 상품 없음</span>
+        <span class="s">litt.ly/jigjang_in_jh · 무료 계산기·자료 모음</span>
         <span class="arrow">↗</span>
       </a>
-      <p class="ctaFoot">지금 링크를 열면 상품이 아직 없는 프로필 페이지가 보입니다. 판매가 열리면 이 주소에 구매 링크가 등록됩니다.</p>
+      <p class="ctaFoot">로그인 없이 바로 열리는 페이지입니다.</p>
     </div>
   </section>
 
@@ -790,7 +750,7 @@
       <p class="checkline">문턱 금액을 계산했다: ______만 원</p>
       <p class="checkline">현재 누적 사용액과 문턱의 차이를 확인했다: ______만 원 남음</p>
 
-      <p class="closing">Chapter 3 한도 구조부터는 〈12월 결제 플레이북〉에서 이어집니다. <a href="#playbook" style="color:var(--emerald-dark);font-weight:700">플레이북 구성 보기 ↑</a></p>
+      <p class="closing">Chapter 3 한도 구조부터는 〈12월 결제 플레이북〉 전체 목차에서 이어집니다. <a href="#playbook" style="color:var(--emerald-dark);font-weight:700">전체 목차 보기 ↑</a></p>
     </article>
   </section>
 
