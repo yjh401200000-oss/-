@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>12월 카드 결제 황금비율 계산기 | 2026년 귀속 연말정산</title>
 <meta name="description" content="2026년 귀속 조세특례제한법 제126조의2 기준. 1~11월 사용액과 12월 예정 지출을 넣으면 신용카드와 체크카드 중 어느 쪽이 얼마나 유리한지 계산합니다.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#0B1B33">
 <style>
   :root{
@@ -44,6 +46,9 @@
   .hero h1 span{color:#7FE3BF}
   .hero .lede{
     position:relative; margin:10px 0 0; font-size:13.5px; color:#C6D5E4; line-height:1.55;
+  }
+  .hero .privacy{
+    position:relative; margin:10px 0 0; font-size:11.5px; font-weight:600; color:#9FE3C8; line-height:1.55;
   }
   .hero .chip{
     position:relative; display:inline-flex; align-items:center; gap:6px; margin-top:14px;
@@ -288,6 +293,7 @@
     <p class="eyebrow">2026년 귀속 연말정산</p>
     <h1>12월 카드 결제<br><span>황금비율 계산기</span></h1>
     <p class="lede">1~11월 사용액과 12월에 쓸 돈을 넣으면, 신용카드와 체크카드 중 어느 쪽이 얼마나 유리한지 바로 계산해 드립니다.</p>
+    <p class="privacy">🔒 입력하신 금액은 서버로 전송·저장되지 않고 브라우저 안에서만 계산됩니다.</p>
     <span class="chip">조세특례제한법 제126조의2 기준</span>
   </header>
 
@@ -468,7 +474,7 @@
     <details class="box">
       <summary><span class="num">1</span>입력한 숫자가 '국세청 기준'인지 확인했나요?<span class="chev">▾</span></summary>
       <div class="body">
-        카드사 앱의 연간 이용액에는 공제가 안 되는 지출도 섞여 있어요. <b>1~9월 사용액</b>은 <a href="https://www.hometax.go.kr" target="_blank" rel="noopener">홈택스 '연말정산 미리보기'</a>에서 국세청 집계 기준으로 볼 수 있어요. <b>10~12월 사용액</b>은 카드사 앱에서 더해 주세요. 이 숫자 하나만 정확해도 결과의 정확도가 크게 올라가요.
+        카드사 앱의 연간 이용액에는 공제가 안 되는 지출도 섞여 있어요. <b>1~9월 사용액</b>은 <a href="https://www.hometax.go.kr" target="_blank" rel="noopener noreferrer">홈택스 '연말정산 미리보기'</a>에서 국세청 집계 기준으로 볼 수 있어요. <b>10~12월 사용액</b>은 카드사 앱에서 더해 주세요. 이 숫자 하나만 정확해도 결과의 정확도가 크게 올라가요.
       </div>
     </details>
 
@@ -781,7 +787,8 @@
 
   <div class="notice">
     <b>참고용 안내</b><br>
-    이 계산기는 2026년 귀속 조세특례제한법 제126조의2 기준 참고용이며 세무 자문이 아닙니다. 최종 공제액은 회사 연말정산 결과로 확인하세요.
+    이 계산기는 2026년 귀속 조세특례제한법 제126조의2 기준 참고용이며 세무 자문이 아닙니다. 최종 공제액은 회사 연말정산 결과로 확인하세요.<br><br>
+    모든 계산은 이용자의 브라우저 안에서만 이루어지며, 입력한 금액은 서버로 전송되거나 어디에도 저장되지 않습니다. 외부 스크립트·광고·분석 도구를 불러오지 않습니다.
   </div>
 
   <footer>
@@ -825,6 +832,28 @@
   }
   function pct(v) {
     return Math.max(0, Math.min(100, v));
+  }
+
+  // 모든 문장은 textContent로만 조립합니다(사용자 입력을 HTML로 해석하지 않음).
+  function setRich(el, parts) {
+    el.textContent = "";
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i];
+      if (p === "\n") {
+        el.appendChild(document.createElement("br"));
+      } else if (typeof p === "string") {
+        el.appendChild(document.createTextNode(p));
+      } else {
+        var b = document.createElement("b");
+        b.textContent = p.b;
+        el.appendChild(b);
+      }
+    }
+  }
+  function cell(tag, text) {
+    var el = document.createElement(tag);
+    el.textContent = text;
+    return el;
   }
 
   /* ---------- inputs ---------- */
@@ -1051,7 +1080,7 @@
     if (L.edge) {
       badge.classList.add("neutral");
       badge.textContent = "문턱 턱걸이";
-      head.innerHTML = "문턱을 딱 맞췄어요<br>넘긴 사용분이 없어 공제는 <b>0원</b>";
+      setRich(head, ["문턱을 딱 맞췄어요", "\n", "넘긴 사용분이 없어 공제는 ", { b: "0원" }]);
       sub.textContent = "문턱(총급여의 25%)을 넘긴 금액에만 공제율이 적용됩니다. 딱 맞추면 초과분이 0원이에요.";
       foot.textContent = "12월 지출로 문턱을 조금이라도 넘기면, 그 초과분부터 신용 15%·체크 30%가 적용됩니다.";
       $("cmpCaption").textContent = "12월 예정 지출 " + wonShort(L.dec) + "을 한 카드로 몰아 쓸 때 (연간 기준)";
@@ -1061,9 +1090,9 @@
     if (L.mode === "below") {
       badge.classList.add("warn");
       badge.textContent = "문턱 미달";
-      head.innerHTML = L.dec > 0
-        ? "12월 예정 지출을 모두 써도<br>문턱까지 <b>" + wonShort(shortfall) + "</b> 부족해요"
-        : "아직 문턱까지<br><b>" + wonShort(shortfall) + "</b> 남았어요";
+      setRich(head, L.dec > 0
+        ? ["12월 예정 지출을 모두 써도", "\n", "문턱까지 ", { b: wonShort(shortfall) }, " 부족해요"]
+        : ["아직 문턱까지", "\n", { b: wonShort(shortfall) }, " 남았어요"]);
       sub.textContent = "최저사용금액(총급여의 25%) " + wonShort(L.scenC.threshold) + "을 넘지 못하면 결제수단과 관계없이 소득공제는 0원입니다.";
       foot.textContent = "문턱을 넘긴 뒤의 사용분부터 공제가 시작됩니다. 12월 지출을 늘릴 계획이 없다면 카드 종류를 바꿔도 결과는 같습니다.";
       $("cmpCaption").textContent = "12월 예정 지출 " + wonShort(L.dec) + "을 한 카드로 몰아 쓸 때 (연간 기준)";
@@ -1073,7 +1102,7 @@
     if (L.dec <= 0) {
       badge.textContent = L.mode === "maxed" ? "기본한도 100% 달성" : "체크·신용 비교 구간";
       if (L.mode === "maxed") badge.classList.remove("warn");
-      head.innerHTML = "12월 예정 지출을 입력하면<br>어느 카드가 유리한지 알려드려요";
+      setRich(head, ["12월 예정 지출을 입력하면", "\n", "어느 카드가 유리한지 알려드려요"]);
       sub.textContent = "지금까지 사용액 기준 예상 소득공제액은 " + wonShort(L.scenC.total) + "입니다.";
       foot.textContent = "12월 예정 지출을 입력하면 신용카드 혜택까지 반영해 비교합니다.";
       $("cmpCaption").textContent = "12월 예정 지출 0원 · 연간 기준";
@@ -1087,9 +1116,9 @@
 
     if (L.mode === "maxed") {
       badge.textContent = "기본한도 100% 달성";
-      head.innerHTML = gap < 1
-        ? "12월 지출은 어느 카드로 내도<br>차이가 거의 없어요"
-        : "12월 지출은 <b>신용카드</b>가<br>약 <b>" + wonShort(gap) + "</b> 더 유리해요";
+      setRich(head, gap < 1
+        ? ["12월 지출은 어느 카드로 내도", "\n", "차이가 거의 없어요"]
+        : ["12월 지출은 ", { b: "신용카드" }, "가", "\n", "약 ", { b: wonShort(gap) }, " 더 유리해요"]);
       if (gap < 1) {
         sub.textContent = "이미 공제 한도를 채워 결제수단을 바꿔도 공제액이 늘지 않습니다.";
       } else {
@@ -1098,7 +1127,7 @@
       foot.textContent = "전통시장·대중교통·문화체육 사용분에 한해 추가한도 여지가 따로 있습니다.";
     } else {
       badge.textContent = "체크·신용 비교 구간";
-      head.innerHTML = "12월 예정 지출 <b>" + wonShort(L.dec) + "</b>은<br><b>" + winner + "</b>가 약 <b>" + wonShort(gap) + "</b> 더 유리해요";
+      setRich(head, ["12월 예정 지출 ", { b: wonShort(L.dec) }, "은", "\n", { b: winner }, "가 약 ", { b: wonShort(gap) }, " 더 유리해요"]);
       if (winnerCredit) {
         if (dedGap > 0) {
           sub.textContent = "체크카드로 내면 소득공제가 " + wonShort(dedGap) + " 늘지만(절세 " + wonShort(dedGap * L.tax) + "), 신용카드 혜택 " + wonShort(L.benefitAmt) + "이 더 큽니다.";
@@ -1180,28 +1209,32 @@
       ["추가공제", L.scenC.extra, L.scenK.extra],
       ["최종 소득공제액", L.scenC.total, L.scenK.total]
     ];
-    var html = "";
+    var tbody = $("calcRows");
+    tbody.textContent = "";
     rows.forEach(function (r) {
-      html += "<tr><th>" + r[0] + "</th><td>" + won(r[1]) + "</td><td>" + won(r[2]) + "</td></tr>";
+      var tr = document.createElement("tr");
+      tr.appendChild(cell("th", r[0]));
+      tr.appendChild(cell("td", won(r[1])));
+      tr.appendChild(cell("td", won(r[2])));
+      tbody.appendChild(tr);
     });
-    $("calcRows").innerHTML = html;
   }
 
   /* ---------- sticky bar ---------- */
   function renderSticky(L) {
     var t;
     if (L.edge) {
-      t = "문턱 턱걸이 · 넘긴 사용분이 없어 공제 <b>0원</b>";
+      t = ["문턱 턱걸이 · 넘긴 사용분이 없어 공제 ", { b: "0원" }];
     } else if (L.mode === "below") {
-      t = "문턱까지 <b>" + wonShort(Math.max(0, L.scenC.threshold - L.totalProj)) + "</b> 부족 · 결제수단 영향 없음";
+      t = ["문턱까지 ", { b: wonShort(Math.max(0, L.scenC.threshold - L.totalProj)) }, " 부족 · 결제수단 영향 없음"];
     } else if (L.dec <= 0) {
-      t = "12월 예정 지출을 입력하면 유불리를 계산해요";
+      t = ["12월 예정 지출을 입력하면 유불리를 계산해요"];
     } else if (Math.abs(L.diff) < 1) {
-      t = "신용·체크 차이가 거의 없어요";
+      t = ["신용·체크 차이가 거의 없어요"];
     } else {
-      t = (L.diff > 0 ? "신용카드" : "체크카드") + "가 약 <b>" + wonShort(Math.abs(L.diff)) + "</b> 유리";
+      t = [(L.diff > 0 ? "신용카드" : "체크카드"), "가 약 ", { b: wonShort(Math.abs(L.diff)) }, " 유리"];
     }
-    $("stickyText").innerHTML = t;
+    setRich($("stickyText"), t);
     $("stickyBar").classList.add("show");
   }
   function hideSticky() {
