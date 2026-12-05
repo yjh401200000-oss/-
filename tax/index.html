@@ -1,0 +1,849 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>12월 카드 결제 황금비율 계산기 | 2026년 귀속 연말정산</title>
+<meta name="description" content="2026년 귀속 조세특례제한법 제126조의2 기준. 1~11월 사용액과 12월 예정 지출을 넣으면 신용카드와 체크카드 중 어느 쪽이 얼마나 유리한지 계산합니다.">
+<meta name="theme-color" content="#0B1B33">
+<style>
+  :root{
+    --navy:#0B1B33; --navy2:#12314F; --ink:#0F172A; --muted:#5A6B80;
+    --line:#E3E9F0; --bg:#F4F7FA; --soft:#F8FAFC;
+    --emerald:#0E9F6E; --emerald-dark:#0A7C56; --emerald-soft:#E6F6EF;
+    --amber:#B45309; --amber-soft:#FEF3C7;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink); line-height:1.55;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    font-variant-numeric:tabular-nums;
+  }
+  .wrap{max-width:560px; margin:0 auto; padding:18px 16px 132px}
+
+  /* hero */
+  .hero{
+    position:relative; overflow:hidden; color:#fff; border-radius:22px;
+    padding:24px 22px 22px; margin-bottom:16px;
+    background:linear-gradient(155deg,#0A1830 0%,#12314F 62%,#0D4A44 100%);
+  }
+  .hero::after{
+    content:""; position:absolute; right:-70px; top:-70px; width:210px; height:210px;
+    border-radius:50%; background:radial-gradient(circle,rgba(16,185,129,.40),rgba(16,185,129,0) 70%);
+  }
+  .hero .eyebrow{
+    position:relative; margin:0 0 10px; font-size:11.5px; font-weight:800;
+    letter-spacing:.09em; color:#8FE0C1;
+  }
+  .hero h1{
+    position:relative; margin:0; font-size:clamp(24px,6.8vw,29px); line-height:1.28;
+    letter-spacing:-.02em; font-weight:800;
+  }
+  .hero h1 span{color:#7FE3BF}
+  .hero .lede{
+    position:relative; margin:10px 0 0; font-size:13.5px; color:#C6D5E4; line-height:1.55;
+  }
+  .hero .chip{
+    position:relative; display:inline-flex; align-items:center; gap:6px; margin-top:14px;
+    padding:5px 10px; border-radius:999px; background:rgba(255,255,255,.10);
+    border:1px solid rgba(255,255,255,.16); font-size:11.5px; font-weight:700; color:#DCEAF6;
+  }
+
+  /* cards */
+  .card{
+    background:#fff; border:1px solid var(--line); border-radius:18px;
+    padding:18px 16px; margin-bottom:12px; box-shadow:0 1px 2px rgba(11,27,51,.04);
+  }
+  .step{display:flex; align-items:center; gap:8px; margin:0 0 14px; font-size:15px; font-weight:800; color:var(--navy)}
+  .step .n{
+    flex:0 0 auto; width:22px; height:22px; border-radius:50%; background:var(--navy); color:#fff;
+    font-size:11.5px; font-weight:800; display:grid; place-items:center;
+  }
+  .step .tag{margin-left:auto; font-size:11.5px; font-weight:700; color:var(--muted)}
+
+  .field{margin-bottom:14px}
+  .field:last-child{margin-bottom:0}
+  .field > label{display:block; font-size:13.5px; font-weight:700; color:#26364A; margin-bottom:6px}
+  .field > label .sub{display:block; margin-top:1px; font-size:11.5px; font-weight:500; color:var(--muted)}
+  .control{position:relative}
+  .control input{
+    width:100%; height:50px; border:1.5px solid var(--line); border-radius:12px; background:var(--soft);
+    padding:0 54px 0 14px; font:inherit; font-size:17px; font-weight:700; color:var(--navy);
+    -webkit-appearance:none; appearance:none;
+  }
+  .control input::placeholder{color:#A7B4C4; font-weight:600}
+  .control input:focus{outline:none; border-color:var(--emerald); background:#fff; box-shadow:0 0 0 4px rgba(14,159,110,.13)}
+  .control input:disabled{background:#F1F5F9; color:#9AA9BA}
+  .control .unit{position:absolute; right:14px; top:50%; transform:translateY(-50%); font-size:13px; font-weight:600; color:var(--muted); pointer-events:none}
+  .hint{margin:7px 0 0; font-size:11.5px; color:var(--muted); line-height:1.5}
+  .hint b{color:var(--navy)}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .grid2 .field{margin-bottom:0}
+  .grid2 + .field{margin-top:14px}
+
+  /* segmented */
+  .seg{display:grid; grid-template-columns:repeat(3,1fr); gap:5px; background:#F1F5F9; padding:4px; border-radius:12px}
+  .seg button{
+    appearance:none; border:0; background:transparent; height:44px; border-radius:9px;
+    font:inherit; font-size:14px; font-weight:700; color:#5A6B80; cursor:pointer;
+  }
+  .seg button[aria-pressed="true"]{background:#fff; color:var(--navy); box-shadow:0 1px 3px rgba(11,27,51,.14)}
+
+  /* verdict */
+  .verdict{background:linear-gradient(180deg,#FFFFFF 0%,#F7FBF9 100%); border:1.5px solid #CFE9DD}
+  .badge{
+    display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border-radius:999px;
+    font-size:11.5px; font-weight:800; letter-spacing:.01em;
+    background:var(--emerald-soft); color:var(--emerald-dark);
+  }
+  .badge::before{content:""; width:6px; height:6px; border-radius:50%; background:currentColor}
+  .badge.warn{background:var(--amber-soft); color:#92400E}
+  .badge.neutral{background:#EEF2F7; color:#33475B}
+  .verdict h2{margin:11px 0 7px; font-size:19.5px; line-height:1.42; letter-spacing:-.015em; font-weight:800}
+  .verdict h2 b{color:var(--emerald-dark)}
+  .verdict p{margin:0; font-size:13px; color:#4A5A6E}
+  .verdict p b{color:#1E2B3B}
+  .verdict .foot{
+    margin-top:12px; padding-top:11px; border-top:1px dashed #CFE0D8;
+    font-size:11.5px; color:var(--muted); line-height:1.55;
+  }
+
+  /* table */
+  table.cmp{width:100%; border-collapse:collapse; margin-top:4px}
+  table.cmp th, table.cmp td{padding:10px 6px; border-top:1px solid var(--line); font-size:13px; text-align:right; white-space:nowrap}
+  table.cmp thead th{border-top:0; padding-bottom:7px; font-size:12px; color:var(--muted); font-weight:700}
+  table.cmp thead th:first-child{text-align:left}
+  table.cmp tbody th{text-align:left; font-weight:600; color:#33475B; font-size:12.5px; white-space:normal; width:41%}
+  table.cmp td{font-weight:700; color:#22303F}
+  table.cmp tr.total th, table.cmp tr.total td{font-size:15px; color:var(--navy); padding-top:12px; padding-bottom:12px}
+  table.cmp .win{background:var(--emerald-soft); color:var(--emerald-dark)}
+  table.cmp thead th.win{color:var(--emerald-dark)}
+  .tableNote{margin:8px 0 0; font-size:11.5px; color:var(--muted); line-height:1.5}
+
+  /* bars */
+  .bar{margin-top:16px}
+  .bar:first-of-type{margin-top:2px}
+  .bar .top{display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:12px; font-weight:600; color:var(--muted); margin-bottom:6px}
+  .bar .top b{font-size:12.5px; color:var(--navy)}
+  .track{height:10px; border-radius:999px; background:#E9EFF5; overflow:hidden}
+  .fill{height:100%; width:0; border-radius:999px; background:linear-gradient(90deg,#10B981,#0E9F6E); transition:width .28s ease}
+  .fill.navy{background:linear-gradient(90deg,#4278AC,#0B1B33)}
+  .fill.short{background:linear-gradient(90deg,#F59E0B,#D97706)}
+  .bar .note{margin:6px 0 0; font-size:11px; color:var(--muted)}
+
+  /* details */
+  details.box{border:1px solid var(--line); border-radius:14px; background:#fff; margin-bottom:9px; overflow:hidden}
+  details.box > summary{
+    list-style:none; cursor:pointer; padding:14px; font-size:14px; font-weight:700; color:#1E2B3B;
+    display:flex; align-items:flex-start; gap:10px;
+  }
+  details.box > summary::-webkit-details-marker{display:none}
+  details.box > summary .num{
+    flex:0 0 auto; width:20px; height:20px; border-radius:50%; background:var(--emerald-soft); color:var(--emerald-dark);
+    font-size:11px; font-weight:800; display:grid; place-items:center; margin-top:2px;
+  }
+  details.box > summary .chev{
+    margin-left:auto; flex:0 0 auto; color:#9AA9BA; font-size:12px; margin-top:3px; transition:transform .2s ease;
+  }
+  details.box[open] > summary .chev{transform:rotate(180deg)}
+  details.box .body{padding:0 14px 14px 44px; font-size:12.5px; color:#4A5A6E; line-height:1.65}
+  details.box .body b{color:#1E2B3B}
+  details.box .body a{color:var(--emerald-dark); font-weight:700}
+
+  .calcTable{width:100%; border-collapse:collapse; margin-top:4px}
+  .calcTable th, .calcTable td{padding:6px 4px; font-size:12px; text-align:right; border-top:1px solid #EEF2F7; white-space:nowrap}
+  .calcTable thead th{border-top:0; color:var(--muted); font-size:11px}
+  .calcTable thead th:first-child{text-align:left}
+  .calcTable tbody th{text-align:left; font-weight:500; color:#4A5A6E; white-space:normal}
+  .calcTable td{font-weight:700; color:#22303F}
+
+  /* empty */
+  .empty{text-align:center; padding:30px 14px; color:var(--muted); font-size:13px}
+  .empty .ico{font-size:26px; display:block; margin-bottom:8px}
+
+  /* notice */
+  .notice{background:#F8FAFC; border:1px solid var(--line); border-radius:14px; padding:14px; font-size:11.5px; color:#5A6B80; line-height:1.65}
+  .notice b{color:#33475B}
+  footer{text-align:center; font-size:11px; color:#93A2B3; padding:6px 0 0; line-height:1.6}
+
+  .hidden{display:none !important}
+
+  /* sticky bar */
+  .stickybar{
+    position:fixed; left:0; right:0; bottom:0; z-index:40;
+    display:flex; align-items:center; gap:10px; padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(255,255,255,.95); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+    border-top:1px solid var(--line);
+    transform:translateY(115%); transition:transform .25s ease;
+  }
+  .stickybar.show{transform:none}
+  .stickybar .txt{flex:1; min-width:0; font-size:12.5px; line-height:1.35; color:#33475B}
+  .stickybar .txt b{color:var(--emerald-dark)}
+  .stickybar button{
+    flex:0 0 auto; height:38px; padding:0 14px; border-radius:11px; border:0;
+    background:var(--navy); color:#fff; font:inherit; font-size:12.5px; font-weight:700; cursor:pointer;
+  }
+  @media (max-width:360px){
+    .wrap{padding-left:12px; padding-right:12px}
+    table.cmp th, table.cmp td{padding-left:4px; padding-right:4px}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="hero">
+    <p class="eyebrow">2026년 귀속 연말정산</p>
+    <h1>12월 카드 결제<br><span>황금비율 계산기</span></h1>
+    <p class="lede">1~11월 사용액과 12월에 쓸 돈을 넣으면, 신용카드와 체크카드 중 어느 쪽이 얼마나 유리한지 바로 계산해 드립니다.</p>
+    <span class="chip">조세특례제한법 제126조의2 기준</span>
+  </header>
+
+  <!-- 1. 기본 정보 -->
+  <section class="card">
+    <h2 class="step"><span class="n">1</span>기본 정보</h2>
+
+    <div class="field">
+      <label for="salary">총급여 <span class="sub">비과세 소득 제외 · 2026년 연간</span></label>
+      <div class="control">
+        <input id="salary" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 4000">
+        <span class="unit">만원</span>
+      </div>
+      <p class="hint" id="thresholdHint">총급여를 입력하면 최저사용금액(문턱)이 계산됩니다.</p>
+    </div>
+
+    <div class="field">
+      <label id="kidsLabel">자녀 수 <span class="sub">기본공제한도에 반영</span></label>
+      <div class="seg" role="group" aria-labelledby="kidsLabel">
+        <button type="button" data-kids="0" aria-pressed="true">없음</button>
+        <button type="button" data-kids="1" aria-pressed="false">1명</button>
+        <button type="button" data-kids="2" aria-pressed="false">2명 이상</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 1~11월 사용액 -->
+  <section class="card">
+    <h2 class="step"><span class="n">2</span>1~11월 누적 사용액 <span class="tag">카드사 앱 기준</span></h2>
+
+    <div class="grid2">
+      <div class="field">
+        <label for="credit">신용카드</label>
+        <div class="control">
+          <input id="credit" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+          <span class="unit">만원</span>
+        </div>
+      </div>
+      <div class="field">
+        <label for="debit">체크·현금영수증</label>
+        <div class="control">
+          <input id="debit" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+          <span class="unit">만원</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="market">전통시장·대중교통</label>
+      <div class="control">
+        <input id="market" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+        <span class="unit">만원</span>
+      </div>
+    </div>
+
+    <div class="field" id="cultureField">
+      <label for="culture">문화체육 사용액 <span class="sub">도서·공연·박물관·미술관·영화, 수영장·헬스장</span></label>
+      <div class="control">
+        <input id="culture" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+        <span class="unit">만원</span>
+      </div>
+      <p class="hint">총급여 7,000만원 이하만 30% 공제율이 적용됩니다.</p>
+    </div>
+    <p class="hint hidden" id="cultureHint">총급여 7,000만원 초과 구간은 문화체육 사용분이 일반 결제수단 공제율로 합산됩니다. 도서·공연·헬스장 결제는 위 신용카드 또는 체크·현금영수증 사용액에 포함해 주세요.</p>
+  </section>
+
+  <!-- 3. 12월 계획 -->
+  <section class="card">
+    <h2 class="step"><span class="n">3</span>12월 계획</h2>
+
+    <div class="field">
+      <label for="dec">12월 예정 지출 <span class="sub">신용·체크로 낼 일반 결제</span></label>
+      <div class="control">
+        <input id="dec" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+        <span class="unit">만원</span>
+      </div>
+      <p class="hint">전통시장·대중교통·문화체육 사용분은 이 칸에 넣지 않습니다.</p>
+    </div>
+
+    <div class="grid2" style="margin-top:14px">
+      <div class="field">
+        <label for="benefit">신용카드 혜택률</label>
+        <div class="control">
+          <input id="benefit" type="text" inputmode="decimal" autocomplete="off" value="1.5" placeholder="1.5">
+          <span class="unit">%</span>
+        </div>
+      </div>
+      <div class="field">
+        <label for="taxRate">적용 세율</label>
+        <div class="control">
+          <select id="taxRate" style="width:100%;height:50px;border:1.5px solid var(--line);border-radius:12px;background:var(--soft);padding:0 12px;font:inherit;font-size:14px;font-weight:700;color:var(--navy);-webkit-appearance:none;appearance:none">
+            <option value="auto">자동 (추정)</option>
+            <option value="0.066">6.6%</option>
+            <option value="0.165">16.5%</option>
+            <option value="0.264">26.4%</option>
+            <option value="0.385">38.5%</option>
+            <option value="0.418">41.8%</option>
+            <option value="0.44">44%</option>
+            <option value="0.495">49.5%</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <p class="hint" id="taxHint">자동은 총급여와 부양가족으로 과세표준을 간단히 추정한 값입니다(지방소득세 포함).</p>
+  </section>
+
+  <!-- 결과 -->
+  <div id="resultArea" aria-live="polite">
+
+    <section class="card empty" id="emptyState">
+      <span class="ico">🧮</span>
+      총급여와 사용액을 입력하면<br>결과가 바로 나옵니다.
+    </section>
+
+    <div id="resultBody" class="hidden">
+
+      <section class="card verdict" id="verdictCard">
+        <span class="badge" id="stateBadge">계산 중</span>
+        <h2 id="verdictHeadline"></h2>
+        <p id="verdictSub"></p>
+        <p class="foot" id="verdictFoot"></p>
+      </section>
+
+      <section class="card">
+        <h2 class="step" style="margin-bottom:6px">신용카드 vs 체크카드</h2>
+        <p class="hint" id="cmpCaption" style="margin-top:0;margin-bottom:8px"></p>
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th></th>
+              <th id="thCredit">신용카드</th>
+              <th id="thCheck">체크카드</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th>예상 소득공제액</th><td id="tdDedC">-</td><td id="tdDedK">-</td></tr>
+            <tr><th>예상 절세액</th><td id="tdTaxC">-</td><td id="tdTaxK">-</td></tr>
+            <tr><th>신용카드 혜택</th><td id="tdBenC">-</td><td id="tdBenK">-</td></tr>
+            <tr class="total"><th>총 실질 이득</th><td id="tdSumC">-</td><td id="tdSumK">-</td></tr>
+          </tbody>
+        </table>
+        <p class="tableNote" id="tableNote"></p>
+
+        <div class="bar" id="thresholdBar">
+          <div class="top"><span>문턱(총급여 25%)</span><b id="thresholdBarValue">-</b></div>
+          <div class="track"><div class="fill" id="thresholdFill"></div></div>
+          <p class="note" id="thresholdNote"></p>
+        </div>
+
+        <div class="bar">
+          <div class="top"><span>소득공제 한도 사용률</span><b id="limitBarValue">-</b></div>
+          <div class="track"><div class="fill navy" id="limitFill"></div></div>
+          <p class="note" id="limitNote"></p>
+        </div>
+      </section>
+
+      <details class="box" id="calcDetail">
+        <summary><span class="num">∑</span>계산 근거 자세히 보기<span class="chev">▾</span></summary>
+        <div class="body">
+          <table class="calcTable">
+            <thead>
+              <tr><th></th><th>신용카드</th><th>체크카드</th></tr>
+            </thead>
+            <tbody id="calcRows"></tbody>
+          </table>
+          <p style="margin:8px 0 0">문턱은 신용카드 사용분 → 체크·현금영수증 → 문화체육 → 전통시장·대중교통 순서로 차감합니다.</p>
+        </div>
+      </details>
+
+    </div>
+  </div>
+
+  <!-- 체크리스트 -->
+  <section class="card" style="margin-top:16px">
+    <h2 class="step" style="margin-bottom:10px">12월 결제 전 체크리스트</h2>
+
+    <details class="box">
+      <summary><span class="num">1</span>입력한 숫자가 '국세청 기준'인지 확인했나요?<span class="chev">▾</span></summary>
+      <div class="body">
+        <b>1~9월</b>은 <a href="https://www.hometax.go.kr" target="_blank" rel="noopener">홈택스 연말정산 미리보기</a>, <b>10~12월</b>은 카드사 앱에서 확인해 더해야 실제와 가까워집니다. 카드사 앱의 사용액에는 취소·환불이 반영되지 않을 수 있어요.
+      </div>
+    </details>
+
+    <details class="box">
+      <summary><span class="num">2</span>문턱(총급여의 25%)을 아직 못 넘었다면 결제수단은 크게 중요하지 않아요<span class="chev">▾</span></summary>
+      <div class="body">
+        문턱을 넘지 못한 사용액은 공제 대상이 아닙니다. 문턱을 넘긴 뒤의 사용분부터 결제수단별 공제율(신용 15%, 체크·현금 30%)이 적용돼요.
+      </div>
+    </details>
+
+    <details class="box">
+      <summary><span class="num">3</span>기본한도를 다 채웠다면 체크카드로 바꿔도 공제가 늘지 않아요 (추가한도 항목만 여지 있음)<span class="chev">▾</span></summary>
+      <div class="body">
+        전통시장·대중교통·문화체육 사용분은 기본한도와 별도로 추가공제 여지가 있습니다. 위 결과의 <b>추가공제</b> 항목을 확인해 보세요.
+      </div>
+    </details>
+
+    <details class="box">
+      <summary><span class="num">4</span>공제가 안 되는 지출을 빼고 입력했나요?<span class="chev">▾</span></summary>
+      <div class="body">
+        <b>제외:</b> 보험료, 세금, 공과금, 관리비, 신차, 상품권, 해외결제, 현금서비스<br>
+        <b>중복가능:</b> 의료비, 교복, 취학전 학원비
+      </div>
+    </details>
+
+    <details class="box">
+      <summary><span class="num">5</span>공제액은 환급액이 아니에요. 세율을 곱해 보세요 (지출 늘리기 금지)<span class="chev">▾</span></summary>
+      <div class="body">
+        공제액 × 세율이 실제 절세액입니다. 공제를 받으려고 필요 없는 걸 사면 쓰는 돈이 더 큽니다.
+      </div>
+    </details>
+  </section>
+
+  <div class="notice">
+    <b>참고용 안내</b><br>
+    이 계산기는 2026년 귀속 조세특례제한법 제126조의2 기준 참고용이며 세무 자문이 아닙니다. 최종 공제액은 회사 연말정산 결과로 확인하세요.
+  </div>
+
+  <footer>
+    2026년 귀속 기준 · 신용카드 등 사용액 소득공제<br>
+    카드 혜택은 카드사 한도·조건을 반영하지 않은 단순 계산입니다.
+  </footer>
+
+</main>
+
+<div class="stickybar" id="stickyBar">
+  <div class="txt" id="stickyText"></div>
+  <button type="button" id="stickyBtn">결과 보기</button>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var state = { kids: 0 };
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- formatting ---------- */
+  function won(n) {
+    n = Math.round(n || 0);
+    return n.toLocaleString("ko-KR") + "원";
+  }
+  function wonShort(n) {
+    n = Math.round(n || 0);
+    var sign = n < 0 ? "-" : "";
+    n = Math.abs(n);
+    if (n === 0) return "0원";
+    var man = Math.floor(n / 10000);
+    var rest = n % 10000;
+    if (man === 0) return sign + rest.toLocaleString("ko-KR") + "원";
+    if (rest === 0) return sign + man.toLocaleString("ko-KR") + "만원";
+    return sign + man.toLocaleString("ko-KR") + "만 " + rest.toLocaleString("ko-KR") + "원";
+  }
+  function manwon(n) {
+    return Math.round(n / 10000).toLocaleString("ko-KR") + "만원";
+  }
+  function pct(v) {
+    return Math.max(0, Math.min(100, v));
+  }
+
+  /* ---------- inputs ---------- */
+  function readMan(id) {
+    var el = $(id);
+    var v = (el.value || "").replace(/[^0-9]/g, "");
+    var n = v ? parseInt(v, 10) : 0;
+    return n * 10000;
+  }
+
+  function bindDigits(el) {
+    el.addEventListener("input", function () {
+      var clean = el.value.replace(/[^0-9]/g, "");
+      if (clean.length > 7) clean = clean.slice(0, 7);
+      if (el.value !== clean) el.value = clean;
+      recalc();
+    });
+  }
+
+  ["salary", "credit", "debit", "market", "culture", "dec"].forEach(function (id) {
+    bindDigits($(id));
+  });
+
+  var benefitEl = $("benefit");
+  benefitEl.addEventListener("input", function () {
+    var v = benefitEl.value.replace(/[^0-9.]/g, "");
+    var parts = v.split(".");
+    if (parts.length > 2) v = parts[0] + "." + parts.slice(1).join("");
+    if (parts[1] && parts[1].length > 2) v = parts[0] + "." + parts[1].slice(0, 2);
+    if (benefitEl.value !== v) benefitEl.value = v;
+    recalc();
+  });
+  benefitEl.addEventListener("blur", function () {
+    if (benefitEl.value === "" || benefitEl.value === ".") benefitEl.value = "1.5";
+    recalc();
+  });
+
+  $("taxRate").addEventListener("change", recalc);
+
+  Array.prototype.forEach.call(document.querySelectorAll(".seg button"), function (btn) {
+    btn.addEventListener("click", function () {
+      state.kids = parseInt(btn.getAttribute("data-kids"), 10);
+      Array.prototype.forEach.call(document.querySelectorAll(".seg button"), function (b) {
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      recalc();
+    });
+  });
+
+  /* ---------- tax rate ---------- */
+  function autoTaxRate(salary, kids) {
+    var w = salary / 10000; // 만원
+    var rd;
+    if (w <= 500) rd = w * 0.7;
+    else if (w <= 1500) rd = 350 + (w - 500) * 0.4;
+    else if (w <= 4500) rd = 750 + (w - 1500) * 0.15;
+    else if (w <= 10000) rd = 1200 + (w - 4500) * 0.05;
+    else rd = 1475 + (w - 10000) * 0.02;
+    var taxable = Math.max(0, salary - rd * 10000 - 1500000 - kids * 1500000);
+    if (taxable <= 14000000) return 0.066;
+    if (taxable <= 50000000) return 0.165;
+    if (taxable <= 88000000) return 0.264;
+    if (taxable <= 150000000) return 0.385;
+    if (taxable <= 300000000) return 0.418;
+    if (taxable <= 500000000) return 0.44;
+    return 0.495;
+  }
+
+  /* ---------- core calculation ---------- */
+  function calc(o) {
+    var threshold = o.salary * 0.25;
+    var low = o.salary <= 70000000;
+
+    var creditT = o.credit + (o.target === "credit" ? o.dec : 0);
+    var debitT = o.debit + (o.target === "debit" ? o.dec : 0);
+    var marketT = o.market;
+    var cultureT = low ? o.culture : 0;
+
+    var rem = threshold;
+    var take;
+
+    take = Math.min(rem, creditT);
+    var cEx = creditT - take; rem -= take;
+    var pCredit = cEx * 0.15;
+
+    take = Math.min(rem, debitT);
+    var dEx = debitT - take; rem -= take;
+    var pDebit = dEx * 0.30;
+
+    take = Math.min(rem, cultureT);
+    var cuEx = cultureT - take; rem -= take;
+    var pCulture = cuEx * 0.30;
+
+    take = Math.min(rem, marketT);
+    var mEx = marketT - take; rem -= take;
+    var pMarket = mEx * 0.40;
+
+    var raw = pCredit + pDebit + pCulture + pMarket;
+
+    var baseLimit = (low ? [300, 350, 400] : [250, 275, 300])[o.kids] * 10000;
+    var extraCap = (low ? 300 : 200) * 10000;
+    var extraPool = low ? marketT * 0.40 + cultureT * 0.30 : marketT * 0.40;
+
+    var baseDed = Math.min(raw, baseLimit);
+    var extra = raw > baseLimit ? Math.min(raw - baseLimit, Math.min(extraCap, extraPool)) : 0;
+
+    return {
+      threshold: threshold,
+      low: low,
+      creditT: creditT,
+      debitT: debitT,
+      marketT: marketT,
+      cultureT: cultureT,
+      pCredit: pCredit,
+      pDebit: pDebit,
+      pCulture: pCulture,
+      pMarket: pMarket,
+      raw: raw,
+      baseLimit: baseLimit,
+      extraCap: extraCap,
+      extraPool: extraPool,
+      baseDed: baseDed,
+      extra: extra,
+      total: baseDed + extra,
+      maxTotal: baseLimit + Math.min(extraCap, extraPool),
+      remLeft: rem
+    };
+  }
+
+  /* ---------- render ---------- */
+  var last = null;
+
+  function recalc() {
+    var salary = readMan("salary");
+    var credit = readMan("credit");
+    var debit = readMan("debit");
+    var market = readMan("market");
+    var culture = readMan("culture");
+    var dec = readMan("dec");
+
+    var bv = parseFloat(benefitEl.value);
+    var benefit = isFinite(bv) && bv > 0 ? Math.min(bv, 100) / 100 : 0;
+
+    // 문화체육 field visibility
+    var isHigh = salary > 70000000;
+    $("cultureField").classList.toggle("hidden", isHigh);
+    $("cultureHint").classList.toggle("hidden", !isHigh || salary === 0);
+    if (isHigh) culture = 0;
+
+    if (salary <= 0) {
+      $("emptyState").classList.remove("hidden");
+      $("resultBody").classList.add("hidden");
+      $("thresholdHint").textContent = "총급여를 입력하면 최저사용금액(문턱)이 계산됩니다.";
+      hideSticky();
+      last = null;
+      return;
+    }
+
+    var threshold = salary * 0.25;
+    $("thresholdHint").textContent = "최저사용금액(문턱)은 " + manwon(threshold) + "입니다.";
+
+    var autoRate = autoTaxRate(salary, state.kids);
+    var sel = $("taxRate").value;
+    var tax = sel === "auto" ? autoRate : parseFloat(sel);
+    $("taxHint").textContent = sel === "auto"
+      ? "자동 적용: " + (autoRate * 100).toFixed(1) + "% (총급여와 부양가족으로 추정, 지방소득세 포함)"
+      : "선택한 세율 " + (tax * 100).toFixed(1) + "%로 계산합니다. 지방소득세 포함 값입니다.";
+
+    var base = {
+      salary: salary, kids: state.kids, credit: credit, debit: debit,
+      market: market, culture: culture, dec: dec
+    };
+
+    var cur = calc(Object.assign({}, base, { dec: 0, target: "credit" }));
+    var scenC = calc(Object.assign({}, base, { target: "credit" }));
+    var scenK = calc(Object.assign({}, base, { target: "debit" }));
+
+    var totalNow = credit + debit + market + culture;
+    var totalProj = totalNow + dec;
+    var shortfall = Math.max(0, threshold - totalProj);
+
+    var benefitAmt = dec * benefit;
+    var gainC = scenC.total * tax + benefitAmt;
+    var gainK = scenK.total * tax;
+    var diff = gainC - gainK;
+
+    var capTotal = Math.min(scenC.maxTotal, scenK.maxTotal);
+    var bestTotal = Math.max(scenC.total, scenK.total);
+
+    var mode;
+    if (totalProj < threshold) mode = "below";
+    else if (capTotal > 0 && bestTotal >= capTotal - 1) mode = "maxed";
+    else mode = "compare";
+
+    // 문턱을 딱 맞춰 넘긴 사용분이 없는 경우
+    var edge = mode !== "below" && Math.max(scenC.raw, scenK.raw) <= 0;
+
+    last = {
+      salary: salary, dec: dec, tax: tax, benefit: benefit,
+      cur: cur, scenC: scenC, scenK: scenK, diff: diff,
+      mode: mode, edge: edge, totalProj: totalProj, capTotal: capTotal, benefitAmt: benefitAmt
+    };
+
+    $("emptyState").classList.add("hidden");
+    $("resultBody").classList.remove("hidden");
+
+    renderVerdict(last, shortfall);
+    renderTable(last);
+    renderBars(last, totalNow);
+    renderCalcRows(last);
+    renderSticky(last);
+  }
+
+  function renderVerdict(L, shortfall) {
+    var badge = $("stateBadge");
+    var head = $("verdictHeadline");
+    var sub = $("verdictSub");
+    var foot = $("verdictFoot");
+
+    badge.className = "badge";
+    head.textContent = "";
+    sub.textContent = "";
+
+    if (L.edge) {
+      badge.classList.add("neutral");
+      badge.textContent = "문턱 턱걸이";
+      head.innerHTML = "문턱을 딱 맞췄어요<br>넘긴 사용분이 없어 공제는 <b>0원</b>";
+      sub.textContent = "문턱(총급여의 25%)을 넘긴 금액에만 공제율이 적용됩니다. 딱 맞추면 초과분이 0원이에요.";
+      foot.textContent = "12월 지출로 문턱을 조금이라도 넘기면, 그 초과분부터 신용 15%·체크 30%가 적용됩니다.";
+      $("cmpCaption").textContent = "12월 예정 지출 " + wonShort(L.dec) + "을 한 카드로 몰아 쓸 때 (연간 기준)";
+      return;
+    }
+
+    if (L.mode === "below") {
+      badge.classList.add("warn");
+      badge.textContent = "문턱 미달";
+      head.innerHTML = L.dec > 0
+        ? "12월 예정 지출을 모두 써도<br>문턱까지 <b>" + wonShort(shortfall) + "</b> 부족해요"
+        : "아직 문턱까지<br><b>" + wonShort(shortfall) + "</b> 남았어요";
+      sub.textContent = "최저사용금액(총급여의 25%) " + wonShort(L.scenC.threshold) + "을 넘지 못하면 결제수단과 관계없이 소득공제는 0원입니다.";
+      foot.textContent = "문턱을 넘긴 뒤의 사용분부터 공제가 시작됩니다. 12월 지출을 늘릴 계획이 없다면 카드 종류를 바꿔도 결과는 같습니다.";
+      $("cmpCaption").textContent = "12월 예정 지출 " + wonShort(L.dec) + "을 한 카드로 몰아 쓸 때 (연간 기준)";
+      return;
+    }
+
+    if (L.dec <= 0) {
+      badge.textContent = L.mode === "maxed" ? "기본한도 100% 달성" : "체크·신용 비교 구간";
+      if (L.mode === "maxed") badge.classList.remove("warn");
+      head.innerHTML = "12월 예정 지출을 입력하면<br>어느 카드가 유리한지 알려드려요";
+      sub.textContent = "지금까지 사용액 기준 예상 소득공제액은 " + wonShort(L.scenC.total) + "입니다.";
+      foot.textContent = "12월 예정 지출을 입력하면 신용카드 혜택까지 반영해 비교합니다.";
+      $("cmpCaption").textContent = "12월 예정 지출 0원 · 연간 기준";
+      return;
+    }
+
+    var winnerCredit = L.diff > 0;
+    var winner = winnerCredit ? "신용카드" : "체크카드";
+    var gap = Math.abs(L.diff);
+    var dedGap = L.scenK.total - L.scenC.total;
+
+    if (L.mode === "maxed") {
+      badge.textContent = "기본한도 100% 달성";
+      head.innerHTML = "12월 지출은 <b>" + winner + "</b>가<br>약 <b>" + wonShort(gap) + "</b> 더 유리해요";
+      if (gap < 1) {
+        head.innerHTML = "12월 지출은 어느 카드로 내도<br>차이가 거의 없어요";
+        sub.textContent = "이미 공제 한도를 채워 결제수단을 바꿔도 공제액이 늘지 않습니다.";
+      } else if (winnerCredit) {
+        sub.textContent = "공제 한도(" + wonShort(L.capTotal) + ")를 이미 채워, 신용카드 혜택 " + wonShort(L.benefitAmt) + "만큼 앞섭니다.";
+      } else {
+        sub.textContent = "공제 한도(" + wonShort(L.capTotal) + ")를 이미 채웠지만, 체크카드 쪽에서 추가한도 여지가 남아 있습니다.";
+      }
+      foot.textContent = "추가한도 여지: 전통시장·대중교통·문화체육 사용분에 한해 별도로 공제됩니다.";
+    } else {
+      badge.textContent = "체크·신용 비교 구간";
+      head.innerHTML = "12월 예정 지출 <b>" + wonShort(L.dec) + "</b>은<br><b>" + winner + "</b>가 약 <b>" + wonShort(gap) + "</b> 더 유리해요";
+      if (winnerCredit) {
+        if (dedGap > 0) {
+          sub.textContent = "체크카드로 내면 소득공제가 " + wonShort(dedGap) + " 늘지만(절세 " + wonShort(dedGap * L.tax) + "), 신용카드 혜택 " + wonShort(L.benefitAmt) + "이 더 큽니다.";
+        } else {
+          sub.textContent = "소득공제는 두 경우 같고, 신용카드 혜택 " + wonShort(L.benefitAmt) + "만큼 신용카드가 앞섭니다.";
+        }
+        foot.textContent = dedGap > 0
+          ? "신용카드 혜택률이 " + ((dedGap * L.tax) / L.dec * 100).toFixed(2) + "%보다 낮아지면 체크카드가 유리해집니다. 현재 " + (L.benefit * 100).toFixed(2) + "%입니다."
+          : "신용카드 혜택이 0%여도 두 경우의 소득공제가 같습니다.";
+      } else {
+        sub.textContent = "체크카드로 내면 소득공제가 " + wonShort(dedGap) + " 늘어 절세액이 " + wonShort(dedGap * L.tax) + " 커집니다. 신용카드 혜택 " + wonShort(L.benefitAmt) + "보다 큽니다.";
+        foot.textContent = "신용카드 혜택률이 " + (dedGap > 0 ? ((dedGap * L.tax) / L.dec * 100).toFixed(2) + "%" : "0%") + "를 넘으면 신용카드가 유리해집니다. 현재 " + (L.benefit * 100).toFixed(2) + "%입니다.";
+      }
+    }
+
+    $("cmpCaption").textContent = "12월 예정 지출 " + wonShort(L.dec) + "을 한 카드로 몰아 쓸 때 (연간 기준)";
+  }
+
+  function renderTable(L) {
+    var gainC = L.scenC.total * L.tax + L.benefitAmt;
+    var gainK = L.scenK.total * L.tax;
+    var winC = gainC > gainK + 0.5;
+    var winK = gainK > gainC + 0.5;
+
+    $("tdDedC").textContent = won(L.scenC.total);
+    $("tdDedK").textContent = won(L.scenK.total);
+    $("tdTaxC").textContent = won(L.scenC.total * L.tax);
+    $("tdTaxK").textContent = won(L.scenK.total * L.tax);
+    $("tdBenC").textContent = won(L.benefitAmt);
+    $("tdBenK").textContent = "0원";
+    $("tdSumC").textContent = won(gainC);
+    $("tdSumK").textContent = won(gainK);
+
+    ["thCredit", "tdDedC", "tdTaxC", "tdBenC", "tdSumC"].forEach(function (id) {
+      $(id).classList.toggle("win", winC);
+    });
+    ["thCheck", "tdDedK", "tdTaxK", "tdBenK", "tdSumK"].forEach(function (id) {
+      $(id).classList.toggle("win", winK);
+    });
+
+    $("tableNote").textContent = L.dec > 0
+      ? "12월 지출을 신용카드로 몰아 쓸 때와 체크카드로 몰아 쓸 때를 비교했습니다. 체크카드 자체 혜택은 반영하지 않았습니다."
+      : "12월 예정 지출이 0원이라 두 경우가 같습니다.";
+  }
+
+  function renderBars(L, totalNow) {
+    var threshold = L.scenC.threshold;
+    var p1 = threshold > 0 ? pct(L.totalProj / threshold * 100) : 100;
+
+    $("thresholdBarValue").textContent = wonShort(L.totalProj) + " / " + wonShort(threshold);
+    var f1 = $("thresholdFill");
+    f1.style.width = p1.toFixed(1) + "%";
+    f1.classList.toggle("short", L.totalProj < threshold);
+    $("thresholdNote").textContent = L.totalProj >= threshold
+      ? "문턱을 " + wonShort(L.totalProj - threshold) + " 넘었습니다."
+      : "1~11월 " + wonShort(totalNow) + " + 12월 " + wonShort(L.dec) + " 기준, " + wonShort(threshold - L.totalProj) + " 남았습니다.";
+
+    var best = Math.max(L.scenC.total, L.scenK.total);
+    var p2 = L.scenC.baseLimit > 0 ? pct(best / L.scenC.baseLimit * 100) : 0;
+    $("limitBarValue").textContent = wonShort(best) + " / " + wonShort(L.scenC.baseLimit);
+    $("limitFill").style.width = p2.toFixed(1) + "%";
+    $("limitNote").textContent = L.cur.total > 0
+      ? "1~11월 기준 " + wonShort(L.cur.total) + " → 12월 반영 " + wonShort(best) + (L.scenC.extra > 0 ? " (추가공제 " + wonShort(L.scenC.extra) + " 포함)" : "")
+      : "12월 지출까지 반영한 소득공제액입니다.";
+  }
+
+  function renderCalcRows(L) {
+    var rows = [
+      ["신용카드 사용액", L.scenC.creditT, L.scenK.creditT],
+      ["체크·현금영수증 사용액", L.scenC.debitT, L.scenK.debitT],
+      ["문화체육 사용액", L.scenC.cultureT, L.scenK.cultureT],
+      ["전통시장·대중교통 사용액", L.scenC.marketT, L.scenK.marketT],
+      ["문턱(" + wonShort(L.scenC.threshold) + ") 차감 후 산출", L.scenC.raw, L.scenK.raw],
+      ["기본한도", L.scenC.baseLimit, L.scenK.baseLimit],
+      ["추가공제", L.scenC.extra, L.scenK.extra],
+      ["최종 소득공제액", L.scenC.total, L.scenK.total]
+    ];
+    var html = "";
+    rows.forEach(function (r) {
+      html += "<tr><th>" + r[0] + "</th><td>" + won(r[1]) + "</td><td>" + won(r[2]) + "</td></tr>";
+    });
+    $("calcRows").innerHTML = html;
+  }
+
+  /* ---------- sticky bar ---------- */
+  function renderSticky(L) {
+    var t;
+    if (L.edge) {
+      t = "문턱 턱걸이 · 넘긴 사용분이 없어 공제 <b>0원</b>";
+    } else if (L.mode === "below") {
+      t = "문턱까지 <b>" + wonShort(Math.max(0, L.scenC.threshold - L.totalProj)) + "</b> 부족 · 결제수단 영향 없음";
+    } else if (L.dec <= 0) {
+      t = "12월 예정 지출을 입력하면 유불리를 계산해요";
+    } else if (Math.abs(L.diff) < 1) {
+      t = "신용·체크 차이가 거의 없어요";
+    } else {
+      t = (L.diff > 0 ? "신용카드" : "체크카드") + "가 약 <b>" + wonShort(Math.abs(L.diff)) + "</b> 유리";
+    }
+    $("stickyText").innerHTML = t;
+    $("stickyBar").classList.add("show");
+  }
+  function hideSticky() {
+    $("stickyBar").classList.remove("show");
+  }
+
+  $("stickyBtn").addEventListener("click", function () {
+    var el = $("verdictCard");
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
+  recalc();
+})();
+</script>
+</body>
+</html>
