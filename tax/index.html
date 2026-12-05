@@ -788,13 +788,17 @@
       ? "문턱을 " + wonShort(L.totalProj - threshold) + " 넘었습니다."
       : "1~11월 " + wonShort(totalNow) + " + 12월 " + wonShort(L.dec) + " 기준, " + wonShort(threshold - L.totalProj) + " 남았습니다.";
 
+    var denom = Math.max(L.scenC.maxTotal, 1);
     var best = Math.max(L.scenC.total, L.scenK.total);
-    var p2 = L.scenC.baseLimit > 0 ? pct(best / L.scenC.baseLimit * 100) : 0;
-    $("limitBarValue").textContent = wonShort(best) + " / " + wonShort(L.scenC.baseLimit);
+    var p2 = pct(best / denom * 100);
+    $("limitBarValue").textContent = wonShort(best) + " / " + wonShort(denom);
     $("limitFill").style.width = p2.toFixed(1) + "%";
-    $("limitNote").textContent = L.cur.total > 0
-      ? "1~11월 기준 " + wonShort(L.cur.total) + " → 12월 반영 " + wonShort(best) + (L.scenC.extra > 0 ? " (추가공제 " + wonShort(L.scenC.extra) + " 포함)" : "")
-      : "12월 지출까지 반영한 소득공제액입니다.";
+    var extraNote = L.scenC.extra > 0
+      ? " (기본한도 " + wonShort(L.scenC.baseLimit) + " + 추가한도 " + wonShort(denom - L.scenC.baseLimit) + ")"
+      : "";
+    $("limitNote").textContent = (L.cur.total > 0
+      ? "1~11월 기준 " + wonShort(L.cur.total) + " → 12월 반영 " + wonShort(best)
+      : "12월 지출까지 반영한 소득공제액") + extraNote;
   }
 
   function renderCalcRows(L) {
