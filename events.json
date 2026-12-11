@@ -1,9 +1,13 @@
 {
  "version": 3,
- "updatedAt": "2026-12-11T20:20:00+09:00",
- "source": "꼬물이 직접 열어 확인한 101개(네이버·토스·카카오페이·쿠팡·이니스프리·부산광역시·순천시·대전상수도사업본부·인천광역시·국토안전관리원·동학농민혁명기념재단·EBS·고용노동부·캐치·사이언스올·한국농어촌공사·질병관리청·국무총리실·한국문학번역원·국민체육진흥공단·문화체육관광부·울산문화관광재단·국립환경과학원·한국문화예술위원회·한국에너지정보문화재단·대구오페라하우스·한국쌀산업연합회·통영시·행정안전부·국립중앙도서관·식품안전정보원·한국우편사업진흥원·건강보험심사평가원·한국지능정보사회진흥원·한국어촌어항공단·성평등가족부·충남문화관광재단·소비자24(공정거래위원회)·대한민국정부·국민권익위원회·부산항만공사·지역N문화(한국문화원연합회)·한국도로공사·국가유산청·한국장애인개발원·서울특별시·관광지식정보시스템·한국과학기술단체총연합회(과총)·경기도·국립수산과학원·국가보훈부·국립청주해양과학관·한국여성정책연구원·국민연금공단·인천항만공사·광주교통공사·국립해양박물관·국립경국대학교·한국원자력환경공단·소방청·재정경제부·서울 중구·제주문화예술재단·농어업·농어촌특별위원회·한국국제문화교류진흥원·한국사회보장정보원·외교부·해양수산부·서대문구·해남군의회·노원문화재단·전쟁기념관·안양시·사립학교교직원연금공단(사학연금)·TIME 액티브 ETF) · 12/11 20시 신규 6건 · 만료 2건",
+ "updatedAt": "2026-12-12T08:12:00+09:00",
+ "source": "꼬물이 직접 열어 확인한 98개(네이버·토스·카카오페이·쿠팡·남원시·부천시·한국지능정보사회진흥원·대구광역시·조세심판원·한국원자력통제기술원·한국조폐공사·시흥시·인천 계양구·이니스프리·부산광역시·순천시·대전상수도사업본부·인천광역시·국토안전관리원·동학농민혁명기념재단·EBS·사이언스올·한국농어촌공사·질병관리청·국무총리실·국민체육진흥공단·문화체육관광부·울산문화관광재단·국립환경과학원·한국문화예술위원회·한국에너지정보문화재단·대구오페라하우스·한국쌀산업연합회·행정안전부·국립중앙도서관·식품안전정보원·한국우편사업진흥원·한국어촌어항공단·성평등가족부·충남문화관광재단·소비자24(공정거래위원회)·대한민국정부·국민권익위원회·부산항만공사·지역N문화(한국문화원연합회)·한국도로공사·한국장애인개발원·국가유산청·서울특별시·관광지식정보시스템·한국과학기술단체총연합회(과총)·경기도·국가보훈부·국립청주해양과학관·한국여성정책연구원·국민연금공단·광주교통공사·국립해양박물관·국립경국대학교·한국원자력환경공단·인천항만공사·소방청·서울 중구·제주문화예술재단·농어업·농어촌특별위원회·한국국제문화교류진흥원·한국사회보장정보원·외교부·해양수산부·서대문구·해남군의회·노원문화재단·전쟁기념관·안양시·사립학교교직원연금공단(사학연금)·TIME 액티브 ETF) · 12/12 08시 신규 5건 · 만료 8건",
  "note": "daily:true 는 매일 반복되는 항목이라 마감일이 없다는 뜻입니다. 실제 마감이 확인된 항목만 deadline(YYYY-MM-DD)을 채웁니다. logs 는 꼬물이 실제로 처리한 일이 있을 때만 쌓입니다.",
  "logs": [
+  {
+   "t": "12/12 08:00",
+   "s": "08시 점검 완료 — 12/11 20:00 이후 메일 신규는 프로모션 3건(Netflix 라이브 이벤트 12/12 03:00·Temu 12/11 21:06·사람인 구매·자재·물류 공채 20:44)과 사람인 추천(12/12 07:03), 마이프로틴 19:00뿐이고 INBOX·SNS·카페·청구·결제·잡코리아·인크루트·카카오뱅크 신규 0건이라 새 포인트·이벤트 메일은 없었습니다. 네이버페이 이벤트 공지는 로그인 없이 목록이 열리지 않아 이번에도 확인하지 못했습니다. 12/11 마감 8건은 기간이 끝나 제거했습니다(고용노동부 월간 내일·캐치 올해의 기업·한국문학번역원·국가유산청 무형유산·인천항 소통수준·재정경제부 MVP·K-Wave·국립나주병원). 오늘(12/12) 마감 3건은 창구가 살아 있어 유지했습니다(부산통계 '설문기간 2026-11-23 07:00~2026-12-12 20:00', 소비자24 설문 폼 200, 궁능유적본부 온라인 심사 '12.7~12.12' 40명). 주최 측 페이지를 직접 열어 확인한 5건 추가 — 남원시 IC 명칭변경 시민 설문(구글폼에 2026.12.11 14:00~12.21 24:00·다이소 5천원 55명+메가커피 100명·발표 12.24 16:00 명시), 부천시 부천페이 개편 퀴즈(부천시 게시글에 기간 2026.12.9 10:00~12.20 23:00·아메리카노 100명·발표 12.23), 한국지능정보사회진흥원 원-윈도우 만족도(모두의 광장에 2026.12.9~12.27·모바일 상품권 5천원 100명·누구나 참여), 대구시 금주의 퀴즈 382회(응모 폼 열림·응모기간 월~일·당첨 발표 월요일), 토크대구 이용자 만족도(투표기간 2026/11/30 08:00~12/13 23:00·참여 1,190명) — 경품 금액은 주최 측에 표기되지 않아 상품권 추첨으로만 적었습니다. 제외: KODDI 통계 뉴스레터(뉴스레터 구독자 대상 한정), 서울시 상상대로 서울(이용 시민 대상), 정원문화힐링센터(사진 인증 조건), 서울시의회·서대문구·부산북구·서점ON·보훈공단·질병관리청·법제처·구미시의회(인스타그램 참여 또는 포스터 이미지에만 조건 표기), 경기도 여론조사 십자말풀이·경기도 소식지(패널 로그인 필요), 모두의 광장 누리집 만족도(기간 표기 확인 불가) → 신규 5건, 만료 8건, 최종 98건"
+  },
   {
    "t": "12/11 20:00",
    "s": "20시 점검 완료 — 16:10 이후 메일 신규 3건 모두 이벤트 아님(프로모션 캐치 관심추천 18:23·잡코리아 AI추천 18:15, INBOX 최신은 11:05 마메드네 개인정보 이용내역 / 청구·결제·SNS·카페·Junk·사람인·잡코리아·인크루트·카카오뱅크·Apple 신규 0건) 이라 새 포인트·이벤트 메일은 없었습니다. 네이버페이 이벤트 공지는 로그인 없이 목록이 열리지 않아 확인하지 못했습니다. 등록 97개 링크 중 88개 200 응답·9개 확인 불가(쿠팡 골드박스·캐치 아라폼 403 봇차단, 에너지정보문화재단 구글폼 401, 부산통계·인천 아이맵·서울 엠보팅 3건·과총 10대뉴스 curl 타임아웃 — 기존 확인분 유지). 만료 2건 제거 — 국립수산과학원 홈페이지 만족도(설문 페이지에 설문기간 2026-12-07 12:00~2026-12-11 18:00, 18시 종료), 심평원 경영가치 퀴즈(모두의 광장 설문 페이지 '설문마감' 표시). 12/11 마감 나머지 7건은 20시 현재 창구가 살아 있는 것을 확인해 유지했습니다(고용노동부 월간 내일 '참여기간 2026년 12월 11일(금)까지' 폼 열림, 캐치 아라폼 403 봇차단으로 직전 확인 유지, 한국문학번역원 구글폼 200, 국가유산청 무형유산 투표 12/11 23:59, 인천항 소통수준 isurvey 200, 재정경제부 MVP 투표 '기간 11월 30일~12월 11일', K-Wave 구글폼 응답기간 2026.12.03~12.11). 주최 측 페이지·폼을 직접 열어 확인한 6건 추가 — 국민권익위원회 KTX 유아동반칸 표시 개선 설문(내생각엔 페이지 '진행중' 2026.11.30~12.13·참여 1,349명·온누리상품권 1만원 20명), 전쟁기념관 웹진 독자 의견 설문(네이버폼에 응모기간 2026.11.13~12.13 23:30·배민 5만원 10명 명시, 폼 열림), 안양시 10대 뉴스 투표(네이버폼 2026.11.30 10:20~2026.12.14 00:00·메가커피 50명·거주지 '기타' 선택지, 폼 열림), 사학연금 홍보성과측정 종합 설문조사(구글폼에 2026.12.10~12.16·투썸 아이스 아메리카노R 300명·발표 12.22 명시), TIME 액티브 ETF 연금 고민 설문(공식 이벤트 페이지 2026.11.16~12.15·투썸 따뜻한 아메리카노R 200명, 구글폼 열림), 국립나주병원 대국민 인식도 조사(국민생각함 '진행중' 2026-11-30~12-11 24시·배민 5만원 2명·치킨 3명·컴포즈 5천원 50명=55명·참여 8,032명) — 제외: KIMST INSIGHT 4차 만족도(오늘 18시 마감으로 폼 종료), 한국화학연구원(인스타 팔로우·유튜브 구독 인증샷 조건), 경기도공익활동지원센터·인천문화재단(인스타그램 설문·구독 요구), 서울시광역치매센터(서울 지역 주민 대상), 목포시 2040 도시기본계획(12/14부터 시작·목포 생활권 대상이라 목록 사이트의 '12/14 마감'은 오기), 성동구 성수공고 설문(성수동 주민·생활권 대상·경품 금액 미표기), 아산시시설관리공단 청렴 퀴즈·재정경제부 국유재산 퀴즈(블로그·SNS 댓글 조건), 대전육아 기쁨ON 만족도(포털 이용자 대상·경품 금액 미표기), KOPIS 이용자 만족도(1,000명·12/15)는 주최 측 설문 링크를 확인하지 못해 보류 → 신규 6건, 만료 2건, 101개"
@@ -39,10 +43,6 @@
   {
    "t": "12/09 20:10",
    "s": "20시 점검 완료 — 16:12 이후 메일 신규 4건 모두 이벤트 아님(프로모션 사람인 구매·자재·물류 공채 리스트 20:03, Investing.com 뉴스레터 18:47, 잡코리아 AI추천 17:50, 캐치 관심추천 17:49 / INBOX·청구·결제·카카오뱅크·사람인·잡코리아·인크루트·SNS·카페·Junk 신규 0건, INBOX 최신은 07:12 금융결제원 인증서 본인확인) 네이버페이 공지 19:00 신규 1건은 시스템 점검 안내(Npay머니 우리통장 12/12~13)로 이벤트 아님, 이벤트 카테고리 최신은 12/9 00:00 건 그대로 신규 0건 등록 77개 링크 중 72개 200 응답·5개 확인 불가(쿠팡 골드박스·캐치 아라폼 403 봇차단, 에너지정보문화재단 구글폼 401, 서울 엠보팅·과총 10대뉴스 curl 타임아웃 — 기존 브라우저 확인분 유지) 만료 2건 제거 — 질병관리청 건강 궁금증 톡(네이버 폼 '설문이 종료되었습니다', 12/9 18시 마감), 교육부 국립국제교육원 핵심사업 의견조사(모두의 광장 설문 목록에 '종료' 표시) 12/9 마감 나머지 9건은 20시 현재 응답 가능 확인(경기아트센터 네이버 폼, 한국관광공사 콘텐츠랩 e서베이, 대국민 데이터 제공 isurvey 시작하기, 국가가뭄정보포털 제출 폼, NTIS 구글폼, 수산물안전정보서비스 응답 폼, 문체부·체육공단 12.9 23:59, 테크포커스 응모 폼 신청하기) 주최 측 페이지를 직접 열어 확인한 3건 추가 — 금융감독원 웹진 《금감원이야기》 독자 퀴즈(이번호 이벤트 마감 2026.12.09까지·커피 기프티콘 1만원권 5명 추첨 명시, 20:10 페이지에 2문항·독자의견·자동등록방지 제출 폼 열림 확인), 국민연금공단 웹진 《내 곁에 국민연금》 하반기호 초성 퀴즈(웹진 페이지에 경품 커피 기프티콘 15명·응모기간 11.9 09:00~12.25 23:30·발표 12.31 17:00 명시)와 OX 퀴즈(편의점 기프티콘 15명·같은 기간, 4종 중복 당첨 불가 안내) — 제외: 한국관광공사 관광인 만족도 조사(11.24~12.9, 올리브영 5천원 100명 — 공고 본문이 이미지 포스터로만 올라와 확인했으나 구글폼이 '관광인 가입 아이디'를 필수로 받아 제외), 서울시교육청 기본교육 캠페인(12/31까지·경품 495명은 집계 사이트에만 있고 캠페인 페이지에는 '경품은 DK비즈니스센터 운영' 문구만 있어 보류), 한국소비자원 어린이 삼킴사고(네이버 로그인 필요·경품 금액 미표기), 국민연금 웹진 겨울 아이템 뽑기(웹진 구독 필수), 파주 출판도시 설문(선착순·마감일 표기 없음), 중소벤처기업부·안동시 적극행정 국민심사(모두의 광장 본문에 경품 표기 없음), 광주 북구·인천데이터포털·인천 생활권계획(지역·회원가입 제한) → 신규 3건, 만료 2건, 78개"
-  },
-  {
-   "t": "12/09 16:12",
-   "s": "16시 점검 완료 — 12:12 이후 메일 신규 2건 모두 이벤트 아님(프로모션 인크루트 생산관리 공고 14:08·코스트코 타이어 상품권 광고 13:01 / INBOX·청구·결제·사람인·잡코리아·SNS·카카오뱅크·카페·Junk 신규 0건, INBOX 최신은 07:12 금융결제원 인증서 본인확인), 네이버페이 이벤트공지 최신은 12/9 00:00 4건 그대로 신규 0건(캐츠잉글리시·윙크학습·롯데시네마·롯데면세점 — 12/14 시작 결제조건부), 등록 75개 링크 중 69개 200 응답·6개 확인 불가(쿠팡 골드박스·캐치 아라폼 403 봇차단, 에너지정보문화재단 구글폼 401, 카카오페이 출석 링크·과총 10대뉴스·서울 엠보팅은 curl 타임아웃 — 기존 확인분 유지), 만료 0건(12/9 마감 10건 모두 12시 확인분 그대로 응답 가능), 주최 측 페이지를 직접 열어 확인한 2건 추가 — 국립수산물품질관리원 2026 제3차 FSIS 퀴즈 이벤트(응모 폼에 기간 12/3~12/9·당첨자 12/11 홈페이지 게시·모바일 기프티콘 50명·3문제 모두 정답 필요·1인 다회 응모 가능하나 정답 1건만 인정 명시), 한국여성정책연구원 성인지통계 12월 퀴즈 이벤트(이벤트 배너에 기간 2026.12.2~12.31·당첨자 발표 2027.1.14·당첨자 총 30명 추첨 명시, 퀴즈 2문항·수집 항목 이름·휴대전화·이메일, 배너에 경품 종류 표기가 없어 금액은 쓰지 않음) — 제외: 한국장기조직기증원 '생명을 이어준 당신께'(12/9~12/16)는 SNS 팔로우·댓글 인증샷 첨부가 조건이고 경품 종류·인원 표기 없음, 국토안전관리원 FMS 수요조사(12/9~12/17)·인사혁신처 BEST MPM(12/9~12/15)은 모두의 광장 본문에 경품 표기 없음, 한국사회보장정보원 ESG·혁신 우수사례(12/9~12/14)는 본문이 이미지로만 올라와 경품 문구 확인 불가, 서산시 10대 성과는 시민 대상·경품 없음, 파주 출판도시 설문은 구글폼에 선착순 650 커피쿠폰은 확인되나 마감일 표기가 없어 보류, 관광개발정보시스템 만족도·제주인놀다·김해관광·지방시대위원회 등은 집계 사이트에만 있어 주최 측 확인 못함 → 신규 2건, 만료 0건, 77개"
   }
  ],
  "events": [
@@ -115,6 +115,138 @@
    "deeplink": "https://www.coupang.com/np/goldbox",
    "web": "https://www.coupang.com/np/goldbox",
    "hint": "쿠팡 앱 골드박스로 바로 열려요"
+  },
+  {
+   "id": "naver-luckyball",
+   "title": "네이버페이 럭키볼 뽑기",
+   "sourceId": "naver",
+   "sourceLabel": "네이버",
+   "status": "manual",
+   "daily": true,
+   "deadline": "2026-12-31",
+   "benefit": "1~10원 즉시 · 1등 100만원",
+   "summary": "매일 럭키볼이 1개씩 쌓여요. 뽑으면 1~10원이 바로 들어오고, 1등은 100만원이에요. 참여하려면 알림 동의가 필요해요.",
+   "meta": "매일 12시 초기화 · 12/31까지",
+   "deeplink": "https://campaign2.naver.com/npay/luckyball/?from=pointtab",
+   "web": "https://campaign2.naver.com/npay/luckyball/?from=pointtab",
+   "hint": "럭키볼 뽑기·당첨 확인은 Npay 앱에서 해요"
+  },
+  {
+   "id": "naver-finance-click",
+   "title": "네이버페이 금융·보험 클릭 15원",
+   "sourceId": "naver",
+   "sourceLabel": "네이버",
+   "status": "manual",
+   "daily": true,
+   "benefit": "클릭당 15원",
+   "summary": "금융·보험 혜택 목록이 한 화면에 열려요. 항목을 누르면 15원(일부 2원)이 바로 적립되고 매일 새로 열려요.",
+   "meta": "매일 · 항목마다 15원",
+   "deeplink": "https://point.pay.naver.com/pc/mission-detail?dataType=category&pageKey=insurance&mssCode=insurance",
+   "web": "https://point.pay.naver.com/pc/mission-detail?dataType=category&pageKey=insurance&mssCode=insurance",
+   "hint": "네이버페이 포인트 미션 상세가 열려요"
+  },
+  {
+   "id": "naver-store-alarm",
+   "title": "네이버페이 스토어 알림 100원",
+   "sourceId": "naver",
+   "sourceLabel": "네이버",
+   "status": "manual",
+   "daily": true,
+   "benefit": "즉시 100원",
+   "summary": "브랜드스토어 알림을 추가하면 100원이 바로 들어와요. 그날 열린 브랜드스토어 미션을 확인해 보세요.",
+   "meta": "스토어 알림 추가 · 즉시 100원",
+   "deeplink": "https://point.pay.naver.com/pc/mission-detail?dataType=placement&pageKey=benefit_group_alarm&mssCode=alarm",
+   "web": "https://point.pay.naver.com/pc/mission-detail?dataType=placement&pageKey=benefit_group_alarm&mssCode=alarm",
+   "hint": "네이버페이 포인트 미션 상세가 열려요"
+  },
+  {
+   "id": "naver-brand-draw",
+   "title": "네이버페이 브랜드뽑기 100% 적립",
+   "sourceId": "naver",
+   "sourceLabel": "네이버",
+   "status": "manual",
+   "daily": true,
+   "benefit": "최대 100% 적립",
+   "summary": "매일 오후 2시에 브랜드가 열려요. 원하는 브랜드를 뽑고 그 브랜드에서 네이버페이로 결제하면 결제액의 최대 100%를 포인트로 돌려받아요. 선착순이 끝나면 보너스 뽑기로 참여할 수 있어요.",
+   "meta": "매일 14시 오픈 · 1일 1브랜드",
+   "deeplink": "https://campaign2.naver.com/npay/branddraw",
+   "web": "https://campaign2.naver.com/npay/branddraw",
+   "hint": "네이버페이 브랜드뽑기 이벤트 페이지가 열려요"
+  },
+  {
+   "id": "namwon-ic-survey-2026",
+   "title": "남원 IC 명칭 변경 시민 설문 다이소 5천·메가커피 155명",
+   "sourceId": "namwon",
+   "sourceLabel": "남원시",
+   "status": "manual",
+   "daily": false,
+   "deadline": "2026-12-21",
+   "benefit": "다이소 5천원권 55명 · 메가커피 아메리카노 100명 추첨",
+   "summary": "남원시가 남원 IC 명칭 변경에 대한 시민 의견을 구글폼으로 받는 설문이에요. 12/11 14시부터 12/21 24시까지이고, 응답하고 참여자 정보를 남겨 제출하면 다이소 모바일 금액권 5천원권(55명)과 메가커피 아메리카노(100명) 추첨에 들어요. 당첨자는 12/24 16시에 발표해요.",
+   "meta": "약 3~5분 · 12/21 24:00까지 · 155명 추첨",
+   "deeplink": "https://docs.google.com/forms/d/e/1FAIpQLSfBu5zyvQTdu1umH9byqRknjWbYyJOuUHhq6Mm-Q6PMef2qoA/viewform",
+   "web": "https://docs.google.com/forms/d/e/1FAIpQLSfBu5zyvQTdu1umH9byqRknjWbYyJOuUHhq6Mm-Q6PMef2qoA/viewform",
+   "hint": "구글폼 설문이 열려요. 응답한 뒤 참여자 정보를 남기면 응모가 끝나요"
+  },
+  {
+   "id": "bucheon-pay-quiz-2026",
+   "title": "부천페이 개편 퀴즈 아메리카노 100명 추첨",
+   "sourceId": "bucheon",
+   "sourceLabel": "부천시",
+   "status": "manual",
+   "daily": false,
+   "deadline": "2026-12-20",
+   "benefit": "모바일 커피 쿠폰(아메리카노 1잔) 100명 추첨",
+   "summary": "생생부천이 부천페이 개편 내용을 퀴즈로 낸 이벤트예요. 12/9 10시부터 12/20 23시까지이고, Q1~Q3 정답을 모두 맞히면 모바일 아메리카노 쿠폰(100명) 추첨에 들어요. 당첨자는 12/23 생생부천 공지에 올라오고 쿠폰은 입력한 휴대폰 번호로 보내줘요.",
+   "meta": "약 2~3분 · 12/20 23:00까지 · 100명 추첨",
+   "deeplink": "https://www.bucheon.go.kr/site/program/board/basicboard/view?menuid=148002001001&boardtypeid=26736&encid=JsWT5fAzn1Dd6zLGeZmnQQ==",
+   "web": "https://www.bucheon.go.kr/site/program/board/basicboard/view?menuid=148002001001&boardtypeid=26736&encid=JsWT5fAzn1Dd6zLGeZmnQQ==",
+   "hint": "게시글 아래 퀴즈 3문항에 답하고 참여 정보를 남기면 돼요"
+  },
+  {
+   "id": "nia-data1window-survey-2026",
+   "title": "국가통합데이터플랫폼 원-윈도우 만족도 조사 5천원 100명",
+   "sourceId": "nia",
+   "sourceLabel": "한국지능정보사회진흥원",
+   "status": "manual",
+   "daily": false,
+   "deadline": "2026-12-27",
+   "benefit": "모바일 상품권 5,000원 상당 · 100명 추첨",
+   "summary": "행정안전부와 한국지능정보사회진흥원이 국가통합데이터플랫폼 '원-윈도우' 만족도 설문을 받아요. 12/9부터 12/27까지이고, 설문에 응답하며 개인정보 수집에 동의하면 모바일 상품권 5천원 상당(100명) 추첨에 들어요. 누구나 참여할 수 있고 경품은 동의한 응답자에게만 가요.",
+   "meta": "약 3~5분 · 12/27까지 · 5천원 100명",
+   "deeplink": "https://modu.go.kr/front/qustnrNew/qustnrNewFrontView.do?menu_id=421&qustnr_id=ccebaa36cd5f4636a2c7e82a4d7f9714",
+   "web": "https://modu.go.kr/front/qustnrNew/qustnrNewFrontView.do?menu_id=421&qustnr_id=ccebaa36cd5f4636a2c7e82a4d7f9714",
+   "hint": "모두의 광장 설문 페이지가 열려요. 아래 '설문참여'로 응답하면 돼요"
+  },
+  {
+   "id": "daegu-weekly-quiz-2026-12-382",
+   "title": "대구시 금주의 퀴즈 382회 모바일 상품권 추첨",
+   "sourceId": "daegu",
+   "sourceLabel": "대구광역시",
+   "status": "manual",
+   "daily": false,
+   "deadline": "2026-12-13",
+   "benefit": "모바일 상품권 추첨",
+   "summary": "대구시가 매주 내는 '금주의 퀴즈' 382회예요. 응모기간은 월요일부터 일요일까지라 이번 회차는 12/13까지이고, 이름·성별·연령·휴대폰번호·거주지역을 적고 정답을 보내면 돼요. 당첨자는 다음 주 월요일에 발표하고 상품권은 입력한 번호로 보내줘요. 연 3회까지 당첨이 제한돼요.",
+   "meta": "약 2~3분 · 12/13까지 · 상품권 추첨",
+   "deeplink": "https://www.daegu.go.kr/front/quiz/responseQuiz.do?round=382",
+   "web": "https://www.daegu.go.kr/front/quiz/responseQuiz.do?round=382",
+   "hint": "382회 문제와 응모 폼이 열려요. 정답을 고르고 인적사항을 적어 보내면 돼요"
+  },
+  {
+   "id": "talk-daegu-survey-2026",
+   "title": "토크대구 이용자 만족도 조사 상품권 추첨",
+   "sourceId": "daegu",
+   "sourceLabel": "대구광역시",
+   "status": "manual",
+   "daily": false,
+   "deadline": "2026-12-13",
+   "benefit": "모바일 상품권 추첨",
+   "summary": "대구시 정책참여 플랫폼 '토크대구'의 이용자 만족도 조사예요. 11/30 8시부터 12/13 23시까지 진행 중이고, 지금까지 1,190명이 참여했어요. 설문에 응답하고 이름·연락처를 남기면 당첨자에게 모바일 상품권을 보내줘요.",
+   "meta": "약 3~5분 · 12/13 23:00까지 · 상품권 추첨",
+   "deeplink": "https://talk.daegu.go.kr/index.do?menu_id=00000503&menu_link=%2Ffront%2Fvote%2FvoteDetailView.do&vote_id=VOTEMID_00004900",
+   "web": "https://talk.daegu.go.kr/index.do?menu_id=00000503&menu_link=%2Ffront%2Fvote%2FvoteDetailView.do&vote_id=VOTEMID_00004900",
+   "hint": "토크대구 설문 페이지가 열려요. 응답을 마치고 연락처를 남기면 응모돼요"
   },
   {
    "id": "tt-best-ruling-vote-2026",
@@ -342,78 +474,6 @@
    "hint": "인천 아이맵 설문 페이지가 열려요. 성별·연령대를 고르고 설문조사 참여하기를 눌러요"
   },
   {
-   "id": "labor21-quiz-2026-12",
-   "title": "월간 내일 12월호 독자 퀴즈 커피 쿠폰 추첨",
-   "sourceId": "labor21",
-   "sourceLabel": "고용노동부",
-   "status": "manual",
-   "daily": false,
-   "deadline": "2026-12-11",
-   "benefit": "커피 쿠폰 추첨 (당첨 인원 미표기)",
-   "summary": "고용노동부 웹진 《월간 내일》 12월호 독자 퀴즈예요. 2027년 최저임금 관련 2문항에 답하고 이름·연락처와 자동등록방지 문자를 넣으면 응모돼요. 웹진 페이지에 참여기간 2026년 12월 11일까지가 적혀 있고, 정답자 중 추첨해 커피 쿠폰을 보내요(당첨 인원은 페이지에 적혀 있지 않아요). 로그인은 필요 없어요.",
-   "meta": "퀴즈 2문항 · 12/11까지 · 커피 쿠폰 추첨",
-   "deeplink": "https://www.labor21.kr/2026/12/event.php",
-   "web": "https://www.labor21.kr/2026/12/event.php",
-   "hint": "12월호 기사를 읽고 2문항 정답을 골라요. 자동등록방지 문자까지 넣어야 제출돼요"
-  },
-  {
-   "id": "naver-luckyball",
-   "title": "네이버페이 럭키볼 뽑기",
-   "sourceId": "naver",
-   "sourceLabel": "네이버",
-   "status": "manual",
-   "daily": true,
-   "deadline": "2026-12-31",
-   "benefit": "1~10원 즉시 · 1등 100만원",
-   "summary": "매일 럭키볼이 1개씩 쌓여요. 뽑으면 1~10원이 바로 들어오고, 1등은 100만원이에요. 참여하려면 알림 동의가 필요해요.",
-   "meta": "매일 12시 초기화 · 12/31까지",
-   "deeplink": "https://campaign2.naver.com/npay/luckyball/?from=pointtab",
-   "web": "https://campaign2.naver.com/npay/luckyball/?from=pointtab",
-   "hint": "럭키볼 뽑기·당첨 확인은 Npay 앱에서 해요"
-  },
-  {
-   "id": "naver-finance-click",
-   "title": "네이버페이 금융·보험 클릭 15원",
-   "sourceId": "naver",
-   "sourceLabel": "네이버",
-   "status": "manual",
-   "daily": true,
-   "benefit": "클릭당 15원",
-   "summary": "금융·보험 혜택 목록이 한 화면에 열려요. 항목을 누르면 15원(일부 2원)이 바로 적립되고 매일 새로 열려요.",
-   "meta": "매일 · 항목마다 15원",
-   "deeplink": "https://point.pay.naver.com/pc/mission-detail?dataType=category&pageKey=insurance&mssCode=insurance",
-   "web": "https://point.pay.naver.com/pc/mission-detail?dataType=category&pageKey=insurance&mssCode=insurance",
-   "hint": "네이버페이 포인트 미션 상세가 열려요"
-  },
-  {
-   "id": "naver-store-alarm",
-   "title": "네이버페이 스토어 알림 100원",
-   "sourceId": "naver",
-   "sourceLabel": "네이버",
-   "status": "manual",
-   "daily": true,
-   "benefit": "즉시 100원",
-   "summary": "브랜드스토어 알림을 추가하면 100원이 바로 들어와요. 그날 열린 브랜드스토어 미션을 확인해 보세요.",
-   "meta": "스토어 알림 추가 · 즉시 100원",
-   "deeplink": "https://point.pay.naver.com/pc/mission-detail?dataType=placement&pageKey=benefit_group_alarm&mssCode=alarm",
-   "web": "https://point.pay.naver.com/pc/mission-detail?dataType=placement&pageKey=benefit_group_alarm&mssCode=alarm",
-   "hint": "네이버페이 포인트 미션 상세가 열려요"
-  },
-  {
-   "id": "naver-brand-draw",
-   "title": "네이버페이 브랜드뽑기 100% 적립",
-   "sourceId": "naver",
-   "sourceLabel": "네이버",
-   "status": "manual",
-   "daily": true,
-   "benefit": "최대 100% 적립",
-   "summary": "매일 오후 2시에 브랜드가 열려요. 원하는 브랜드를 뽑고 그 브랜드에서 네이버페이로 결제하면 결제액의 최대 100%를 포인트로 돌려받아요. 선착순이 끝나면 보너스 뽑기로 참여할 수 있어요.",
-   "meta": "매일 14시 오픈 · 1일 1브랜드",
-   "deeplink": "https://campaign2.naver.com/npay/branddraw",
-   "web": "https://campaign2.naver.com/npay/branddraw",
-   "hint": "네이버페이 브랜드뽑기 이벤트 페이지가 열려요"
-  },
-  {
    "id": "naver-facesign-draw",
    "title": "네이버페이 페이스사인 결제 매주 추첨",
    "sourceId": "naver",
@@ -457,21 +517,6 @@
    "deeplink": "https://direct.samsungfire.com/CR_MyAnycarWeb/overture_index.jsp?OTK=A2101AF0008",
    "web": "https://pay.naver.com/member/notice/200022363",
    "hint": "삼성화재 다이렉트가 열려요. 조건은 네이버페이 공지에서 확인해요"
-  },
-  {
-   "id": "catch-year-company-2026",
-   "title": "캐치 2026 올해의 기업 투표 5천원 추첨",
-   "sourceId": "catch",
-   "sourceLabel": "캐치",
-   "status": "manual",
-   "daily": false,
-   "deadline": "2026-12-11",
-   "benefit": "네이버페이 5천원권 100명 추첨",
-   "summary": "2026 올해의 기업을 고르는 설문이에요. 약 30초면 끝나고, 참여자 중 100명을 추첨해 네이버페이 5천원권을 줘요. 취준생·직장인 누구나 참여할 수 있고 12/11 23:59까지예요.",
-   "meta": "약 30초 · 12/11 23:59까지 · 100명 추첨",
-   "deeplink": "https://www.araform.kr/form/service/FAWQBY",
-   "web": "https://www.araform.kr/form/service/FAWQBY",
-   "hint": "캐치 설문 페이지(아라폼)가 열려요"
   },
   {
    "id": "scienceall-survey-2026",
@@ -532,21 +577,6 @@
    "deeplink": "https://form.naver.com/response/AOMyFsxvyFC",
    "web": "https://form.naver.com/response/AOMyFsxvyFC",
    "hint": "국무총리실 설문(네이버 폼)이 열려요. 설문을 끝까지 제출해야 응모돼요"
-  },
-  {
-   "id": "ltit-survey-2026",
-   "title": "한국문학번역원 웹사이트 만족도 조사 배민 1만원 추첨",
-   "sourceId": "ltit",
-   "sourceLabel": "한국문학번역원",
-   "status": "manual",
-   "daily": false,
-   "deadline": "2026-12-11",
-   "benefit": "배달의민족 상품권 1만원 · 50명 추첨",
-   "summary": "한국문학번역원 대표 웹사이트 이용자 만족도 설문이에요. 14문항·약 2분이고 이름과 휴대전화번호, 개인정보 제공에 동의하고 제출하면 응모돼요. 1인 1회만 인정되고 추첨으로 50명에게 배달의민족 1만원 상당 상품권을 줘요. 당첨자는 12/22에 번역원 누리집 공지에 올라와요.",
-   "meta": "약 2분 · 12/11까지 · 50명 추첨",
-   "deeplink": "https://forms.gle/Cpe4AwimesDYkiww7",
-   "web": "https://forms.gle/Cpe4AwimesDYkiww7",
-   "hint": "구글폼 설문이 열려요. 제출하려면 구글 로그인이 필요해요"
   },
   {
    "id": "kspo-value-survey-2026",
@@ -954,21 +984,6 @@
    "hint": "모두의 광장 국민심사가 열려요. 투표하려면 로그인이 필요해요"
   },
   {
-   "id": "cha-intangible-heritage-vote-2026",
-   "title": "무형유산 상설공연 아이디어 투표 커피 기프티콘 추첨",
-   "sourceId": "cha",
-   "sourceLabel": "국가유산청",
-   "status": "manual",
-   "daily": false,
-   "deadline": "2026-12-11",
-   "benefit": "커피 기프티콘 추첨",
-   "summary": "국가무형유산 상설공연 창작 콘텐츠 아이디어 발굴대회 수상후보작 3건 중 한 건을 고르는 대국민 투표예요. 투표기간은 12/7 13:30~12/11 23:59이고, 참여자 중 추첨해 커피 기프티콘을 줘요(인원은 공지에 없어요).",
-   "meta": "12/11까지 · 커피 기프티콘 추첨",
-   "deeplink": "https://modu.go.kr/fron/jdgmn/jdgmnView.do?menu_id=393&qustnr_id=d2111f63bcc94f24b2f0547cdc2c3d30",
-   "web": "https://modu.go.kr/fron/jdgmn/jdgmnView.do?menu_id=393&qustnr_id=d2111f63bcc94f24b2f0547cdc2c3d30",
-   "hint": "모두의 광장 투표 페이지가 열려요. 투표하려면 로그인이 필요해요"
-  },
-  {
    "id": "koddi-awareness-survey-2026",
    "title": "한국장애인개발원 인지도 설문조사 배민 1만원 50명 추첨",
    "sourceId": "koddi",
@@ -1164,21 +1179,6 @@
    "hint": "국민연금 웹진 OX 퀴즈 페이지예요. 세 문항에 O/X로 답하고 '참여하기'를 눌러요"
   },
   {
-   "id": "ipa-port-communication-2026",
-   "title": "2026 인천항 소통수준 검사 설문 커피 400명 추첨",
-   "sourceId": "icpa",
-   "sourceLabel": "인천항만공사",
-   "status": "manual",
-   "daily": false,
-   "deadline": "2026-12-11",
-   "benefit": "커피 기프티콘 · 400명 추첨",
-   "summary": "인천항만공사 SNS와의 소통 수준을 몇 점으로 보는지 묻는 간단 설문이에요. 대한민국 국민 누구나 로그인 없이 참여할 수 있고, 참여자 중 400명을 추첨해 커피 기프티콘을 줘요. 설문은 12/11까지 열려 있어요.",
-   "meta": "약 5분 · 12/11까지 · 400명 추첨",
-   "deeplink": "https://isurvey.panel.co.kr/?alias=6994026332",
-   "web": "https://isurvey.panel.co.kr/?alias=6994026332",
-   "hint": "설문이 바로 열려요. 중간에 뒤로 가면 다시 참여할 수 없으니 한 번에 끝까지 답해요"
-  },
-  {
    "id": "grtc-pr-survey-2026",
    "title": "광주교통공사 홍보 이미지 만족도 조사 음료 5천원 100명",
    "sourceId": "grtc",
@@ -1269,21 +1269,6 @@
    "hint": "구글폼 설문이 열려요. 마지막 문항에서 경품 응모를 선택해야 추첨 대상이 돼요"
   },
   {
-   "id": "moef-mvp-vote-2026",
-   "title": "재정경제부 정책 MVP 투표 2만원 기프티콘 100명",
-   "sourceId": "moef",
-   "sourceLabel": "재정경제부",
-   "status": "manual",
-   "daily": false,
-   "deadline": "2026-12-11",
-   "benefit": "2만원 상당 모바일 기프티콘 · 100명 추첨",
-   "summary": "2026년 재정경제부 정책 중 기억에 남는 과제 5개와 지원과제 2개를 고르는 투표예요. 11/30~12/11까지, 회원가입 없이 2분이면 끝나고 이름과 휴대전화번호를 넣으면 참여자 100명을 추첨해 2만원 상당 기프티콘을 줘요.",
-   "meta": "2분 · 12/11까지 · 100명 추첨",
-   "deeplink": "https://finance.opentest.kr",
-   "web": "https://finance.opentest.kr",
-   "hint": "투표 페이지가 열려요. 과제 5개·지원과제 2개를 고르고 연락처를 넣어요"
-  },
-  {
    "id": "junggu-newsletter-survey-2026",
    "title": "중구 소식지 '중구광장' 만족도 이디야 100명",
    "sourceId": "junggu",
@@ -1327,21 +1312,6 @@
    "deeplink": "https://forms.gle/PnEG989TZzKUqKRo6",
    "web": "https://forms.gle/PnEG989TZzKUqKRo6",
    "hint": "구글폼 설문이 열려요. 주관식 몇 문항을 채우고 제출해요"
-  },
-  {
-   "id": "kofice-kwave-survey-2026",
-   "title": "K-Wave 한류 빅데이터 대시보드 만족도 조사 배민 1만원 20명",
-   "sourceId": "kofice",
-   "sourceLabel": "한국국제문화교류진흥원",
-   "status": "manual",
-   "daily": false,
-   "deadline": "2026-12-11",
-   "benefit": "배달의민족 1만원권 · 20명 추첨",
-   "summary": "한국국제문화교류진흥원이 운영하는 AI 기반 한류 빅데이터 대시보드(K-Wave)의 사용자 만족도 조사예요. 대시보드를 써 본 사람을 대상으로 7단계 문항에 답하면 되고, 로그인 없이 응답할 수 있어요. 참여자 중 20명을 추첨해 배달의민족 1만원권을 주고, 응답 기간이 끝난 뒤 14일 안에 개별 발송해요.",
-   "meta": "약 8분 · 12/11까지 · 20명 추첨",
-   "deeplink": "https://docs.google.com/forms/d/e/1FAIpQLSdvjnRX7mTgZTkksIRCNFWa8KyFw5HFcRzFwDg-OmDwxPK9oA/viewform",
-   "web": "https://docs.google.com/forms/d/e/1FAIpQLSdvjnRX7mTgZTkksIRCNFWa8KyFw5HFcRzFwDg-OmDwxPK9oA/viewform",
-   "hint": "구글폼 설문이 열려요. 대시보드(kwavebigdata.kr)를 먼저 둘러보면 답하기 쉬워요"
   },
   {
    "id": "kofice-now-quiz-2026-12",
@@ -1537,21 +1507,6 @@
    "deeplink": "https://forms.gle/jsUQuu1idkzYGz3A8",
    "web": "https://forms.gle/jsUQuu1idkzYGz3A8",
    "hint": "구글폼이 바로 열려요. 연락처는 '-'를 넣어 적어야 해요"
-  },
-  {
-   "id": "naju-hospital-survey-2026",
-   "title": "국립나주병원 대국민 인식도 조사 배민 5만원 등 55명",
-   "sourceId": "najuhospital",
-   "sourceLabel": "국립나주병원",
-   "status": "manual",
-   "daily": false,
-   "deadline": "2026-12-11",
-   "benefit": "배달의민족 5만원권 2명 · 치킨 기프티콘 3명 · 컴포즈커피 5천원권 50명",
-   "summary": "국립나주병원이 기관 인지도와 호감도, 바라는 정신건강 서비스를 묻는 설문이에요. 11/30~12/11 24시까지 국민생각함에서 11문항에 답하면 되고, 20시 현재 진행중이며 참여자가 8,000명을 넘었어요. 추첨으로 55명에게 배달의민족 5만원권 2명, 치킨 기프티콘 3명, 컴포즈커피 5천원권 50명을 주고 12/24에 개별 안내해요.",
-   "meta": "약 3분 · 12/11 24시까지 · 55명 추첨",
-   "deeplink": "https://www.epeople.go.kr/idea/mohw/1AE-2611-0001377/detail.npaid",
-   "web": "https://www.epeople.go.kr/idea/mohw/1AE-2611-0001377/detail.npaid",
-   "hint": "국민생각함 설문이 열려요. 11문항에 답하고 이름·연락처를 남겨요"
   }
  ]
 }
